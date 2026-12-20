@@ -1,0 +1,33 @@
+rule_files:
+  - /etc/prometheus/torin.yaml
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'traces_span_metrics_calls_total{service_name="ad",span_kind="SPAN_KIND_SERVER",span_name="oteldemo.AdService/GetAds",status_code="STATUS_CODE_ERROR"}'
+        values: '0+5x14'
+      - series: 'traces_span_metrics_calls_total{service_name="ad",span_kind="SPAN_KIND_SERVER",span_name="oteldemo.AdService/GetAds",status_code="STATUS_CODE_UNSET"}'
+        values: '0+0x6 45+45x7'
+      - series: 'traces_span_metrics_duration_milliseconds_bucket{service_name="ad",span_kind="SPAN_KIND_SERVER",span_name="oteldemo.AdService/GetAds",le="500"}'
+        values: '0+0x14'
+      - series: 'traces_span_metrics_duration_milliseconds_bucket{service_name="ad",span_kind="SPAN_KIND_SERVER",span_name="oteldemo.AdService/GetAds",le="1000"}'
+        values: '0+5x6 55+50x7'
+      - series: 'traces_span_metrics_duration_milliseconds_bucket{service_name="ad",span_kind="SPAN_KIND_SERVER",span_name="oteldemo.AdService/GetAds",le="+Inf"}'
+        values: '0+5x6 55+50x7'
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: AdHighLatency
+        exp_alerts: []
+      - eval_time: 30s
+        alertname: AdHighErrorRate
+        exp_alerts: []
+      - eval_time: 65s
+        alertname: AdHighLatency
+        exp_alerts:
+          - exp_labels: {environment: p0, service: ad, severity: warning}
+            exp_annotations: {summary: GetAds p95 exceeds 500 ms under load}
+      - eval_time: 65s
+        alertname: AdHighErrorRate
+        exp_alerts:
+          - exp_labels: {environment: p0, service: ad, severity: warning}
+            exp_annotations: {summary: GetAds errors exceed 4% under load}

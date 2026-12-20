@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TORIN · Incidents</title>
+<style>
+body{margin:0 auto;padding:3vw 5vw 6rem;max-width:960px;background:#f7f8fa;color:#182434;font:16px/1.6 system-ui,sans-serif}
+a{color:#155f92;text-underline-offset:3px}
+header,article,summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:1rem}
+header{border-bottom:2px solid #16324d;padding-bottom:1rem}
+header strong{letter-spacing:.14em}
+small,time{color:#526173;font-size:.88rem}
+h1{line-height:1.2} h2{font-size:1.1rem;margin-top:2rem}
+article,details{border-top:1px solid #d2dae2;padding:1rem 0;overflow-wrap:anywhere}
+summary{cursor:pointer} summary::before{content:"+"} details[open] summary::before{content:"−"}
+time{margin-left:auto}
+pre{font-size:14px;white-space:pre-wrap;background:#eaf0f4;padding:1rem}
+.active{color:#b33519} .clear{color:#12645f}
+</style>
+<header><strong>TORIN</strong><a href="/">Incidents</a><small>UTC</small></header>
+{% macro state(row) %}
+{% if row.cleared_at %}<b class="clear">Alerts cleared</b>{% else %}<b class="active">Firing</b>{% endif %}
+{% endmacro %}
+{% if item %}
+<h1>{{ item.service }} · Incident #{{ item.id }}</h1>
+{{ state(item) }} · {{ item.environment }} · <a href="/v1/incidents/{{ item.id }}">JSON</a>
+<h2>Alert timeline</h2>
+{% for event in item.events %}
+<details>
+<summary><b>#{{ event.id }} {{ event.payload.labels.alertname }}</b>{{ event.status }}
+<time>{{ event.received_at.strftime('%Y-%m-%d %H:%M:%S') }}</time></summary>
+<pre>{{ event.payload | tojson(indent=2) }}</pre>
+</details>
+{% if event.status == 'firing' and not event.finished_at %}<small>Collecting evidence for #{{ event.id }} · attempt {{ event.attempts }}</small>{% endif %}
+{% endfor %}
+<h2>Evidence</h2>
+{% for e in item.evidence %}
+<details>
+<summary><b>{{ e.source }}</b>{{ e.state }} · event #{{ e.event_id }}
+<time>{{ e.collected_at.strftime('%Y-%m-%d %H:%M:%S') }}</time></summary>
+<strong>Source query</strong><pre>{{ e.query | tojson(indent=2) }}</pre>
+<strong>Snapshot</strong><pre>{{ e.snapshot | tojson(indent=2) }}</pre>
+</details>
+{% endfor %}
+{% else %}
+<h1>Incidents</h1>
+{% for row in items %}
+<article><a href="/incidents/{{ row.id }}"><b>#{{ row.id }} {{ row.service }}</b></a>
+{{ row.environment }} · {{ row.alerts | join(', ') }} {{ state(row) }}
+<time>{{ row.opened_at.strftime('%Y-%m-%d %H:%M:%S') }}</time></article>
+{% else %}<p>No incidents recorded.</p>{% endfor %}
+{% endif %}
+</html>

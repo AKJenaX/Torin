@@ -1,0 +1,66 @@
+x-app: &app
+  image: torin-p1:local
+  restart: unless-stopped
+  environment:
+    PGHOST: torin-db
+    PGUSER: torin
+    PGDATABASE: torin
+  secrets: [db_password]
+  networks: [default, state]
+
+services:
+  prometheus:
+    volumes:
+      - ../Torin/lab/.runtime/prometheus.yaml:/etc/prometheus/prometheus-config.yaml:ro
+      - ../Torin/lab/rules.yaml:/etc/prometheus/torin.yaml:ro
+  torin-db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    networks: [state]
+    environment:
+      POSTGRES_USER: torin
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - torin-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "torin"]
+      interval: 3s
+      retries: 20
+  torin-api:
+    <<: *app
+    build: ../Torin/app
+    ports: ["127.0.0.1:18000:8000"]
+    secrets: [db_password, webhook_token]
+    depends_on:
+      torin-db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 12
+  torin-worker:
+    <<: *app
+    command: ["python", "-u", "worker.py"]
+    depends_on:
+      torin-api: {condition: service_healthy}
+  torin-alertmanager:
+    image: quay.io/prometheus/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba
+    restart: unless-stopped
+    command: ["--config.file=/etc/alertmanager/torin.yaml", "--storage.path=/alertmanager", "--cluster.listen-address="]
+    secrets: [webhook_token]
+    volumes:
+      - ../Torin/lab/alertmanager.yaml:/etc/alertmanager/torin.yaml:ro
+      - torin-notifications:/alertmanager
+    depends_on:
+      torin-api: {condition: service_healthy}
+networks:
+  state:
+    internal: true
+volumes:
+  torin-data:
+  torin-notifications:
+secrets:
+  db_password:
+    file: ../Torin/lab/.runtime/db_password
+  webhook_token:
+    file: ../Torin/lab/.runtime/webhook_token
