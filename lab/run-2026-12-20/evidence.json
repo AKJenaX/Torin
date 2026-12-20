@@ -1,0 +1,202 @@
+{
+  "metric": "traces_span_metrics_calls_total{service_name=\"ad\",span_kind=\"SPAN_KIND_SERVER\",span_name=\"oteldemo.AdService/GetAds\"}",
+  "windows": [
+    {
+      "phase": "healthy",
+      "start_utc": "2026-12-20T13:45:37.323133+00:00",
+      "duration_seconds": 29.905515909194946,
+      "calls": 300,
+      "unavailable": 0,
+      "counter_before": {
+        "STATUS_CODE_UNSET": 20
+      },
+      "counter_after": {
+        "STATUS_CODE_UNSET": 320
+      },
+      "delta": {
+        "STATUS_CODE_UNSET": 300
+      },
+      "matched_logs": 300,
+      "failed_logs": 0,
+      "example_log": {
+        "severity": {
+          "number": 9,
+          "text": "INFO"
+        },
+        "spanId": "d63fcb8e3a2b9233",
+        "traceId": "8576a26e9a19ae84cbfe3e496cf8954b",
+        "@timestamp": "2026-12-20T13:45:37.326659366Z",
+        "body": "Served 2 random ads in 0 ms"
+      },
+      "example_span": {
+        "traceId": "8576a26e9a19ae84cbfe3e496cf8954b",
+        "spanId": "d63fcb8e3a2b9233",
+        "operation": "oteldemo.AdService/GetAds",
+        "status": {},
+        "grpc_code": "0",
+        "startTimeUnixNano": "1797774337325646683"
+      }
+    },
+    {
+      "phase": "fault",
+      "start_utc": "2026-12-20T13:46:58.753076+00:00",
+      "duration_seconds": 29.905367851257324,
+      "calls": 300,
+      "unavailable": 31,
+      "counter_before": {
+        "STATUS_CODE_UNSET": 320
+      },
+      "counter_after": {
+        "STATUS_CODE_UNSET": 589,
+        "STATUS_CODE_ERROR": 31
+      },
+      "delta": {
+        "STATUS_CODE_UNSET": 269,
+        "STATUS_CODE_ERROR": 31
+      },
+      "matched_logs": 300,
+      "failed_logs": 31,
+      "example_log": {
+        "severity": {
+          "number": 13,
+          "text": "WARN"
+        },
+        "spanId": "f8a3f6f8c22aae78",
+        "traceId": "b7c125451cf8dfb6a7f65ffc3cbca2bc",
+        "@timestamp": "2026-12-20T13:46:58.862673343Z",
+        "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+      },
+      "example_span": {
+        "traceId": "b7c125451cf8dfb6a7f65ffc3cbca2bc",
+        "spanId": "f8a3f6f8c22aae78",
+        "operation": "oteldemo.AdService/GetAds",
+        "status": {
+          "code": 2
+        },
+        "grpc_code": "14",
+        "startTimeUnixNano": "1797774418854972836"
+      }
+    },
+    {
+      "phase": "reset-early",
+      "start_utc": "2026-12-20T13:47:48.038726+00:00",
+      "duration_seconds": 29.909229278564453,
+      "calls": 300,
+      "unavailable": 29,
+      "counter_before": {
+        "STATUS_CODE_UNSET": 589,
+        "STATUS_CODE_ERROR": 31
+      },
+      "counter_after": {
+        "STATUS_CODE_UNSET": 860,
+        "STATUS_CODE_ERROR": 60
+      },
+      "delta": {
+        "STATUS_CODE_UNSET": 271,
+        "STATUS_CODE_ERROR": 29
+      },
+      "matched_logs": 300,
+      "failed_logs": 29,
+      "example_log": {
+        "severity": {
+          "number": 13,
+          "text": "WARN"
+        },
+        "spanId": "c25f099b6a68242b",
+        "traceId": "e0982bb7d399c8f3992d6026b15ffeed",
+        "@timestamp": "2026-12-20T13:47:49.941854856Z",
+        "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+      },
+      "example_span": {
+        "traceId": "e0982bb7d399c8f3992d6026b15ffeed",
+        "spanId": "c25f099b6a68242b",
+        "operation": "oteldemo.AdService/GetAds",
+        "status": {
+          "code": 2
+        },
+        "grpc_code": "14",
+        "startTimeUnixNano": "1797774469941208519"
+      }
+    },
+    {
+      "phase": "reset-delayed",
+      "start_utc": "2026-12-20T13:48:47.989736+00:00",
+      "duration_seconds": 29.904829263687134,
+      "calls": 300,
+      "unavailable": 41,
+      "counter_before": {
+        "STATUS_CODE_UNSET": 860,
+        "STATUS_CODE_ERROR": 60
+      },
+      "counter_after": {
+        "STATUS_CODE_UNSET": 1119,
+        "STATUS_CODE_ERROR": 101
+      },
+      "delta": {
+        "STATUS_CODE_UNSET": 259,
+        "STATUS_CODE_ERROR": 41
+      },
+      "matched_logs": 300,
+      "failed_logs": 41,
+      "example_log": {
+        "severity": {
+          "number": 13,
+          "text": "WARN"
+        },
+        "spanId": "951125e13025e388",
+        "traceId": "b7c02e6392dc41338d7fb5eaf4a8fbe8",
+        "@timestamp": "2026-12-20T13:48:49.692969977Z",
+        "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+      },
+      "example_span": {
+        "traceId": "b7c02e6392dc41338d7fb5eaf4a8fbe8",
+        "spanId": "951125e13025e388",
+        "operation": "oteldemo.AdService/GetAds",
+        "status": {
+          "code": 2
+        },
+        "grpc_code": "14",
+        "startTimeUnixNano": "1797774529692146564"
+      }
+    },
+    {
+      "phase": "reset",
+      "start_utc": "2026-12-20T13:50:30.950698+00:00",
+      "duration_seconds": 29.906962394714355,
+      "calls": 300,
+      "unavailable": 0,
+      "counter_before": {
+        "STATUS_CODE_UNSET": 1139,
+        "STATUS_CODE_ERROR": 101
+      },
+      "counter_after": {
+        "STATUS_CODE_UNSET": 1439,
+        "STATUS_CODE_ERROR": 101
+      },
+      "delta": {
+        "STATUS_CODE_UNSET": 300,
+        "STATUS_CODE_ERROR": 0
+      },
+      "matched_logs": 300,
+      "failed_logs": 0,
+      "example_log": {
+        "severity": {
+          "number": 9,
+          "text": "INFO"
+        },
+        "spanId": "c8de3c53b5e0bf57",
+        "traceId": "afbdb465d3f0c61e2daa6cd6394e7b7e",
+        "@timestamp": "2026-12-20T13:50:30.956966177Z",
+        "body": "Served 2 random ads in 1 ms"
+      },
+      "example_span": {
+        "traceId": "afbdb465d3f0c61e2daa6cd6394e7b7e",
+        "spanId": "c8de3c53b5e0bf57",
+        "operation": "oteldemo.AdService/GetAds",
+        "status": {},
+        "grpc_code": "0",
+        "startTimeUnixNano": "1797774630954512297"
+      }
+    }
+  ]
+}

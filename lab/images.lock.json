@@ -1,0 +1,25 @@
+{
+  "services": {
+    "otel-collector": {
+      "image": "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f"
+    },
+    "ad": {
+      "image": "ghcr.io/open-telemetry/demo@sha256:06ea9fcbcba6f680db0f962c595f75c656f31731dad3cbb6ffa3958e5ad2fbbb"
+    },
+    "opamp-server": {
+      "image": "ghcr.io/open-telemetry/demo@sha256:e0244ecd8725be56d7ff13ac4ba476f5687d337569c8ae814e4a1d9072e9fe0e"
+    },
+    "opensearch": {
+      "image": "ghcr.io/open-telemetry/demo@sha256:5555f98438d2cd4b4b9534b18e651194b788ffd22a4cf082e4af193498c950e6"
+    },
+    "jaeger": {
+      "image": "quay.io/jaegertracing/jaeger@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+    },
+    "prometheus": {
+      "image": "quay.io/prometheus/prometheus@sha256:9332054523223e2ddc18d8101799d54a4a8d823b030c53216f063a6c117773cd"
+    },
+    "flagd": {
+      "image": "ghcr.io/open-feature/flagd@sha256:ff8a3331927805db001af431d27580a404e3dbcdcc1b94426984c46f7564d808"
+    }
+  }
+}

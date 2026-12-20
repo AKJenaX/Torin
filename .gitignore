@@ -1,0 +1,8 @@
+# Generated lab inputs and current run outputs. Dated evidence stays tracked.
+/lab/flags/
+/lab/healthy.json
+/lab/fault.json
+/lab/reset*.json
+/lab/evidence.json
+__pycache__/
+.venv/

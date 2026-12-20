@@ -1,0 +1,12 @@
+receivers:
+  host_metrics:
+    root_path: /
+connectors:
+  span_metrics:
+    metrics_flush_interval: 5s
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp, prometheus/ad, span_metrics]
+    logs:
+      receivers: [otlp]

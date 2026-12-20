@@ -1,0 +1,21 @@
+services:
+  ad:
+    ports: !override ["127.0.0.1:19555:9555"]
+  flagd:
+    ports: !override []
+    volumes:
+      - ../Torin/lab/flags:/etc/flagd:ro
+  jaeger:
+    ports: !override ["127.0.0.1:16686:16686", "127.0.0.1:16685:16685"]
+  opensearch:
+    ports: !override ["127.0.0.1:19200:9200"]
+  prometheus:
+    ports: !override ["127.0.0.1:19090:9090"]
+  otel-collector:
+    ports: !override []
+    volumes: !override
+      - ./src/otel-collector/otelcol-config.yml:/etc/otelcol-config.yml:ro
+      - ./src/otel-collector/otelcol-config-full.yml:/etc/otelcol-config-full.yml:ro
+      - ./src/otel-collector/otelcol-config-observability.yml:/etc/otelcol-config-observability.yml:ro
+      - ../Torin/lab/collector.yaml:/etc/otelcol-config-extras.yml:ro
+      - otel-collector-data:/var/lib/otelcol
