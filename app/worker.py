@@ -5,6 +5,7 @@ import httpx
 from psycopg.types.json import Jsonb
 
 from evidence import collect
+from investigations import run
 from store import connect
 
 
@@ -52,6 +53,8 @@ def save(job, results):
             UPDATE jobs SET finished_at=CASE WHEN %s THEN NULL ELSE now() END,
               due_at=now()+make_interval(secs => %s) WHERE event_id=%s
         """, (retry, 2 ** job["attempts"], job["event_id"]))
+        if not retry:
+            run(db, None, job["event_id"])
 
 
 if __name__ == "__main__":

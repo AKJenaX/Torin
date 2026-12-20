@@ -16,6 +16,8 @@ summary{cursor:pointer} summary::before{content:"+"} details[open] summary::befo
 time{margin-left:auto}
 pre{font-size:14px;white-space:pre-wrap;background:#eaf0f4;padding:1rem}
 .active{color:#b33519} .clear{color:#12645f}
+details:target{background:#fff6d9}
+li{margin-bottom:.4rem}
 </style>
 <header><strong>TORIN</strong><a href="/">Incidents</a><small>UTC</small></header>
 {% macro state(row) %}
@@ -24,6 +26,26 @@ pre{font-size:14px;white-space:pre-wrap;background:#eaf0f4;padding:1rem}
 {% if item %}
 <h1>{{ item.service }} · Incident #{{ item.id }}</h1>
 {{ state(item) }} · {{ item.environment }} · <a href="/v1/incidents/{{ item.id }}">JSON</a>
+<h2>Investigations</h2>
+{% for run in item.investigations %}
+<details {% if loop.first %}open{% endif %}>
+<summary><b>Run #{{ run.id }} · {{ run.report.outcome | replace('_', ' ') }}</b>
+event #{{ run.event_id }} · {{ run.version }}
+<time>{{ run.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</time></summary>
+<a href="/v1/incidents/{{ item.id }}/investigations/{{ run.id }}">Saved inputs and report</a>
+{% for h in run.report.ranking %}
+<h3>{{ loop.index }}. {{ h.service }} · {{ h.mechanism }} ({{ h.score }} points)</h3>
+{% for label, votes in [('Supporting evidence', h.support), ('Opposing evidence', h.opposition)] %}
+{% if votes %}<b>{{ label }}</b>
+<ul>{% for vote in votes %}
+<li><a href="#e-{{ vote.evidence }}">{{ vote.evidence }}</a> · {{ vote.observation }} ({{ '%+d' | format(vote.points) }})</li>
+{% endfor %}</ul>{% endif %}
+{% endfor %}
+{% endfor %}
+{% if run.report.gaps %}<p><b>Limitations</b> {{ run.report.gaps | join(' ') }}</p>{% endif %}
+<p>{{ run.report.checks | join(' ') }}</p>
+</details>
+{% else %}<p>No saved investigations.</p>{% endfor %}
 <h2>Alert timeline</h2>
 {% for event in item.events %}
 <details>
@@ -35,7 +57,7 @@ pre{font-size:14px;white-space:pre-wrap;background:#eaf0f4;padding:1rem}
 {% endfor %}
 <h2>Evidence</h2>
 {% for e in item.evidence %}
-<details>
+<details id="e-{{ e.event_id }}/{{ e.source }}">
 <summary><b>{{ e.source }}</b>{{ e.state }} · event #{{ e.event_id }}
 <time>{{ e.collected_at.strftime('%Y-%m-%d %H:%M:%S') }}</time></summary>
 <strong>Source query</strong><pre>{{ e.query | tojson(indent=2) }}</pre>

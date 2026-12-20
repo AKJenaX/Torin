@@ -1,63 +1,59 @@
-import base64
+import json
 import re
+import time
 
 import httpx
 
-OPERATION = "oteldemo.AdService/GetAds"
+from topology import server_spans
+
+MAX_BYTES = 512 * 1024
 METRICS = '{__name__=~"torin:ad_(calls:rate30s|error_ratio:30s|p95_ms:30s)"}'
 
 
 def read(client, source, query, extract):
     try:
-        response = client.request(**query)
-        response.raise_for_status()
-        data = extract(response.json())
+        deadline = time.monotonic() + 5
+        with client.stream(**query, headers={"Accept-Encoding": "identity"},
+                           timeout=4, follow_redirects=False) as response:
+            response.raise_for_status()
+            if response.headers.get("content-encoding", "identity") != "identity":
+                raise ValueError("Unexpected compression")
+            body = bytearray()
+            for chunk in response.iter_bytes():
+                if len(body) + len(chunk) > MAX_BYTES or time.monotonic() > deadline:
+                    raise ValueError("Evidence budget exceeded")
+                body.extend(chunk)
+        data = extract(json.loads(body))
         return source, "complete" if data else "empty", query, data
-    except (httpx.HTTPError, KeyError, ValueError, TypeError, AttributeError) as exc:
+    except (httpx.HTTPError, KeyError, ValueError, TypeError, AttributeError, OverflowError, RecursionError) as exc:
         return source, "unavailable", query, {"error": type(exc).__name__}
 
 
 def metrics(data):
+    rows = data["data"]["result"]
+    if len(rows) > 3 or any(len(row["values"]) > 25 for row in rows):
+        raise ValueError("Unexpected metric cardinality")
     return [{"name": row["metric"]["__name__"], "samples": row["values"]}
-            for row in data["data"]["result"]]
+            for row in rows if row["metric"]["__name__"] in {
+                "torin:ad_calls:rate30s", "torin:ad_error_ratio:30s", "torin:ad_p95_ms:30s"}]
 
 
 def log_entries(data):
     if data.get("timed_out") or data["_shards"]["failed"]:
         raise ValueError("Incomplete log search")
     entries = []
-    for hit in data["hits"]["hits"]:
+    for hit in data["hits"]["hits"][:10]:
         record = hit["_source"]
         # Only keep the message category and join keys from the lab.
         body = record["body"]
-        message = "GetAds Failed" if body.startswith("GetAds Failed") else "Served ads"
-        entries.append({"message": message, "time": record["@timestamp"],
-                        "trace": record.get("traceId"), "span": record.get("spanId")})
-    return entries
-
-
-def server_spans(data, log):
-    spans = []
-    for resource in data["result"]["resourceSpans"]:
-        service = next((a["value"].get("stringValue") for a in resource["resource"]["attributes"]
-                        if a["key"] == "service.name"), None)
-        if service != "ad":
+        if not body.startswith(("GetAds Failed", "Served ")):
             continue
-        for scope in resource["scopeSpans"]:
-            for span in scope["spans"]:
-                if span["name"] != OPERATION:
-                    continue
-                span_id = span["spanId"]
-                if len(span_id) != 16:
-                    span_id = base64.b64decode(span_id).hex()
-                if span_id != log["span"]:
-                    continue
-                rpc = next((a["value"]["intValue"] for a in span.get("attributes", [])
-                            if a["key"] == "rpc.grpc.status_code"), None)
-                spans.append({"trace": log["trace"], "span": span_id, "operation": OPERATION,
-                              "start_ns": span["startTimeUnixNano"], "grpc_status": rpc,
-                              "status": span.get("status", {})})
-    return spans
+        message = "GetAds Failed" if body.startswith("GetAds Failed") else "Served ads"
+        trace, span = record.get("traceId"), record.get("spanId")
+        entries.append({"message": message, "time": record["@timestamp"],
+                        "trace": trace if re.fullmatch("[0-9a-f]{32}", trace or "") else None,
+                        "span": span if re.fullmatch("[0-9a-f]{16}", span or "") else None})
+    return entries
 
 
 def collect(client, job):
@@ -69,6 +65,7 @@ def collect(client, job):
     # Keep the original log sample as the trace anchor across retries.
     saved = job["saved"]
     results = []
+
     def fetch(source, query, extract):
         if source in saved:
             return saved[source]
