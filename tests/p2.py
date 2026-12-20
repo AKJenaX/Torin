@@ -6,15 +6,9 @@ import os
 import uuid
 
 import httpx
-from fastapi.testclient import TestClient
-from psycopg import sql
-
-import api
 import evidence
 import ranking
-import store
 import topology
-import worker
 
 TRACE = "a" * 32
 ROOT = "1" * 16
@@ -135,6 +129,10 @@ def scenarios():
 
 
 def integration(client):
+    import api
+    import store
+    import worker
+
     auth = {"Authorization": "Bearer " + api.token}
     alert = dict(labels=dict(service="ad", environment="p0", alertname="AdHighErrorRate"),
                  status="firing", fingerprint="abc", startsAt=STAMP)
@@ -173,16 +171,22 @@ def integration(client):
     assert "Jaeger empty" in partial["report"]["gaps"]
 
 
-scenarios()
-schema = "test_" + uuid.uuid4().hex
-with store.connect() as db:
-    db.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
-try:
-    os.environ["PGOPTIONS"] = "-c search_path=" + schema
-    with TestClient(api.app) as client:
-        integration(client)
-finally:
-    del os.environ["PGOPTIONS"]
+if __name__ == "__main__":
+    from fastapi.testclient import TestClient
+    from psycopg import sql
+    import api
+    import store
+
+    scenarios()
+    schema = "test_" + uuid.uuid4().hex
     with store.connect() as db:
-        db.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema)))
-print("P2 budgets, traversal, ranking, validation, persistence and replay passed")
+        db.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
+    try:
+        os.environ["PGOPTIONS"] = "-c search_path=" + schema
+        with TestClient(api.app) as client:
+            integration(client)
+    finally:
+        del os.environ["PGOPTIONS"]
+        with store.connect() as db:
+            db.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema)))
+    print("P2 budgets, traversal, ranking, validation, persistence and replay passed")
