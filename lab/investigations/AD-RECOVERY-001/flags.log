@@ -1,0 +1,23 @@
+2026-12-20T15:07:16.079214035Z 2026-12-20T15:07:16.078Z	info	file/filepath_sync.go:111	starting sync from ./etc/flagd/demo.flagd.json	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:07:16.106083058Z 2026-12-20T15:07:16.105Z	info	flag-evaluation/connect_service.go:299	Flag IResolver listening at [::]:8013	{"component": "service"}
+2026-12-20T15:08:46.057277515Z 2026-12-20T15:08:46.056Z	info	file/filepath_sync.go:124	filepath event: ./etc/flagd/demo.flagd.json WRITE	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:09:32.056347481Z 2026-12-20T15:09:32.055Z	info	file/filepath_sync.go:124	filepath event: ./etc/flagd/demo.flagd.json WRITE	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:10:17.054500028Z 2026-12-20T15:10:17.054Z	info	file/filepath_sync.go:124	filepath event: ./etc/flagd/demo.flagd.json WRITE	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:11:03.079590354Z 2026-12-20T15:11:03.078Z	info	flag-sync/sync_service.go:199	shutting down flag sync service	{"component": "FlagSyncService"}
+2026-12-20T15:11:05.578232369Z 2026-12-20T15:11:05.577Z	info	file/filepath_sync.go:111	starting sync from ./etc/flagd/demo.flagd.json	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:11:05.580693728Z 2026-12-20T15:11:05.580Z	info	flag-evaluation/connect_service.go:299	Flag IResolver listening at [::]:8013	{"component": "service"}
+2026-12-20T15:12:51.579024716Z 2026-12-20T15:12:51.578Z	info	file/filepath_sync.go:124	filepath event: ./etc/flagd/demo.flagd.json WRITE	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:13:37.578137870Z 2026-12-20T15:13:37.577Z	info	flag-sync/sync_service.go:199	shutting down flag sync service	{"component": "FlagSyncService"}
+2026-12-20T15:13:55.511747863Z 2026-12-20T15:13:55.511Z	info	file/filepath_sync.go:111	starting sync from ./etc/flagd/demo.flagd.json	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:13:55.514047261Z 2026-12-20T15:13:55.513Z	info	flag-evaluation/connect_service.go:299	Flag IResolver listening at [::]:8013	{"component": "service"}
+2026-12-20T15:14:43.260364413Z 2026-12-20T15:14:43.259Z	info	flag-sync/sync_service.go:199	shutting down flag sync service	{"component": "FlagSyncService"}
+2026-12-20T15:14:44.367084386Z 2026-12-20T15:14:44.366Z	info	file/filepath_sync.go:111	starting sync from ./etc/flagd/demo.flagd.json	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:14:44.372903776Z 2026-12-20T15:14:44.371Z	info	flag-evaluation/connect_service.go:299	Flag IResolver listening at [::]:8013	{"component": "service"}
+2026-12-20T15:15:31.366312288Z 2026-12-20T15:15:31.365Z	info	file/filepath_sync.go:124	filepath event: ./etc/flagd/demo.flagd.json WRITE	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:15:34.367739039Z 2026-12-20T15:15:34.367Z	info	file/filepath_sync.go:124	filepath event: ./etc/flagd/demo.flagd.json WRITE	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:15:43.216793230Z 2026-12-20T15:15:43.216Z	info	flag-sync/sync_service.go:199	shutting down flag sync service	{"component": "FlagSyncService"}
+2026-12-20T15:15:44.312559497Z 2026-12-20T15:15:44.312Z	info	file/filepath_sync.go:111	starting sync from ./etc/flagd/demo.flagd.json	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:15:44.314206083Z 2026-12-20T15:15:44.313Z	info	flag-evaluation/connect_service.go:299	Flag IResolver listening at [::]:8013	{"component": "service"}
+2026-12-20T15:16:33.622252293Z 2026-12-20T15:16:33.621Z	info	flag-sync/sync_service.go:199	shutting down flag sync service	{"component": "FlagSyncService"}
+2026-12-20T15:16:34.739340308Z 2026-12-20T15:16:34.738Z	info	file/filepath_sync.go:111	starting sync from ./etc/flagd/demo.flagd.json	{"component": "sync", "sync": "fileinfo"}
+2026-12-20T15:16:34.740902063Z 2026-12-20T15:16:34.740Z	info	flag-evaluation/connect_service.go:299	Flag IResolver listening at [::]:8013	{"component": "service"}

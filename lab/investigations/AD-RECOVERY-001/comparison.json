@@ -1,0 +1,512 @@
+{
+  "20261220T150804Z-baseline": {
+    "direct": {
+      "off": 300
+    },
+    "seconds": 29.898814916610718,
+    "arms": {
+      "lru": {
+        "hook": {
+          "false CACHED": 300
+        },
+        "mismatches": 0,
+        "errors": 0,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 300
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "0d7eb90f05bd4d2b",
+          "traceId": "0e61d6cd6476dbd081741063df07bb57",
+          "@timestamp": "2026-12-20T15:08:04.432537159Z",
+          "body": "Served 2 random ads in 1 ms"
+        },
+        "grpc_code": "0"
+      },
+      "disabled": {
+        "hook": {
+          "false STATIC": 300
+        },
+        "mismatches": 0,
+        "errors": 0,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 300
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "31bf11e34d686f99",
+          "traceId": "52186b41049e607a0bbca1423187510d",
+          "@timestamp": "2026-12-20T15:08:04.463864762Z",
+          "body": "Served 2 random ads in 20 ms"
+        },
+        "grpc_code": "0"
+      }
+    }
+  },
+  "20261220T150852Z-live-on": {
+    "direct": {
+      "on": 300
+    },
+    "seconds": 29.89923405647278,
+    "arms": {
+      "lru": {
+        "hook": {
+          "true STATIC": 1,
+          "true CACHED": 299
+        },
+        "mismatches": 0,
+        "errors": 33,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 267,
+          "STATUS_CODE_ERROR": 33
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "80b7e9f78e8d15e4",
+          "traceId": "2864949872ed984e55d0643e8357ad78",
+          "@timestamp": "2026-12-20T15:08:52.397268757Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      },
+      "disabled": {
+        "hook": {
+          "true STATIC": 300
+        },
+        "mismatches": 0,
+        "errors": 28,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 272,
+          "STATUS_CODE_ERROR": 28
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "a2c5bc24ad88d30e",
+          "traceId": "a7e5d6f22048ddd069b99d242a160928",
+          "@timestamp": "2026-12-20T15:08:52.809751366Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      }
+    }
+  },
+  "20261220T150938Z-live-off": {
+    "direct": {
+      "off": 300
+    },
+    "seconds": 29.899585723876953,
+    "arms": {
+      "lru": {
+        "hook": {
+          "false STATIC": 1,
+          "false CACHED": 299
+        },
+        "mismatches": 0,
+        "errors": 0,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 300,
+          "STATUS_CODE_ERROR": 0
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "df1adb85a7041d68",
+          "traceId": "41b1bc46b5dffed5cbf9895054848f4e",
+          "@timestamp": "2026-12-20T15:09:38.840581881Z",
+          "body": "Served 2 random ads in 6 ms"
+        },
+        "grpc_code": "0"
+      },
+      "disabled": {
+        "hook": {
+          "false STATIC": 300
+        },
+        "mismatches": 0,
+        "errors": 0,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 300,
+          "STATUS_CODE_ERROR": 0
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "b90cab7e91f1f34b",
+          "traceId": "868b77924f5ec160f6af7a48f6621d1e",
+          "@timestamp": "2026-12-20T15:09:38.845930866Z",
+          "body": "Served 2 random ads in 11 ms"
+        },
+        "grpc_code": "0"
+      }
+    }
+  },
+  "20261220T151023Z-short-on": {
+    "direct": {
+      "on": 300
+    },
+    "seconds": 29.899572610855103,
+    "arms": {
+      "lru": {
+        "hook": {
+          "true STATIC": 1,
+          "true CACHED": 299
+        },
+        "mismatches": 0,
+        "errors": 40,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 260,
+          "STATUS_CODE_ERROR": 40
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "2c8a889a07100431",
+          "traceId": "bb77018580c4226d4bb8f810f52f3a76",
+          "@timestamp": "2026-12-20T15:10:24.206301477Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      },
+      "disabled": {
+        "hook": {
+          "true STATIC": 300
+        },
+        "mismatches": 0,
+        "errors": 30,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 270,
+          "STATUS_CODE_ERROR": 30
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "f668266d63275c51",
+          "traceId": "6e164ee7fcd831f07aaa5fad3e0e34bd",
+          "@timestamp": "2026-12-20T15:10:23.677278042Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      }
+    }
+  },
+  "20261220T151111Z-short-off": {
+    "direct": {
+      "off": 300
+    },
+    "seconds": 29.899408102035522,
+    "arms": {
+      "lru": {
+        "hook": {
+          "true CACHED": 300
+        },
+        "mismatches": 300,
+        "errors": 36,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 264,
+          "STATUS_CODE_ERROR": 36
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "accf759b6c6eb259",
+          "traceId": "6b65d4e8f92ede834fe2f6a099deeca2",
+          "@timestamp": "2026-12-20T15:11:12.425253432Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      },
+      "disabled": {
+        "hook": {
+          "false STATIC": 300
+        },
+        "mismatches": 0,
+        "errors": 0,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 300,
+          "STATUS_CODE_ERROR": 0
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "1ea70927238887b2",
+          "traceId": "bc84fa88adc3305c613b00e4dc5f376e",
+          "@timestamp": "2026-12-20T15:11:12.09459685Z",
+          "body": "Served 2 random ads in 14 ms"
+        },
+        "grpc_code": "0"
+      }
+    }
+  },
+  "20261220T151212Z-short-delayed": {
+    "direct": {
+      "off": 300
+    },
+    "seconds": 29.899179697036743,
+    "arms": {
+      "lru": {
+        "hook": {
+          "true CACHED": 300
+        },
+        "mismatches": 300,
+        "errors": 40,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 260,
+          "STATUS_CODE_ERROR": 40
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "325ee8a9f972aba4",
+          "traceId": "889ec6a9dec0f2616e854a7985f0029c",
+          "@timestamp": "2026-12-20T15:12:13.430671718Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      },
+      "disabled": {
+        "hook": {
+          "false STATIC": 300
+        },
+        "mismatches": 0,
+        "errors": 0,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 300,
+          "STATUS_CODE_ERROR": 0
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "737703dd7947b826",
+          "traceId": "fa8d8ec4b8528621dc4e91edc9c81005",
+          "@timestamp": "2026-12-20T15:12:12.225350834Z",
+          "body": "Served 2 random ads in 8 ms"
+        },
+        "grpc_code": "0"
+      }
+    }
+  },
+  "20261220T151257Z-long-on": {
+    "direct": {
+      "on": 300
+    },
+    "seconds": 29.899198532104492,
+    "arms": {
+      "lru": {
+        "hook": {
+          "true STATIC": 1,
+          "true CACHED": 299
+        },
+        "mismatches": 0,
+        "errors": 35,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 265,
+          "STATUS_CODE_ERROR": 35
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "ff96da0d2525fc9b",
+          "traceId": "d87d1a1afed65625944783672cf23518",
+          "@timestamp": "2026-12-20T15:13:00.244655579Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      },
+      "disabled": {
+        "hook": {
+          "true STATIC": 300
+        },
+        "mismatches": 0,
+        "errors": 30,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 270,
+          "STATUS_CODE_ERROR": 30
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "98babe8e8836a258",
+          "traceId": "b5071d6bdc193de9f48bef88e7a67a52",
+          "@timestamp": "2026-12-20T15:12:59.647631046Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      }
+    }
+  },
+  "20261220T151402Z-long-off": {
+    "direct": {
+      "off": 300
+    },
+    "seconds": 29.89920735359192,
+    "arms": {
+      "lru": {
+        "hook": {
+          "false STATIC": 1,
+          "false CACHED": 299
+        },
+        "mismatches": 0,
+        "errors": 0,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 300,
+          "STATUS_CODE_ERROR": 0
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "bd6c69a87f507803",
+          "traceId": "5aff7a789b35c86b1041385785114790",
+          "@timestamp": "2026-12-20T15:14:02.398323187Z",
+          "body": "Served 2 random ads in 18 ms"
+        },
+        "grpc_code": "0"
+      },
+      "disabled": {
+        "hook": {
+          "false STATIC": 300
+        },
+        "mismatches": 0,
+        "errors": 0,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 300,
+          "STATUS_CODE_ERROR": 0
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "84a98e81980cc25f",
+          "traceId": "a2ade650ed703c0852f911a02d8ea02c",
+          "@timestamp": "2026-12-20T15:14:02.399427508Z",
+          "body": "Served 2 random ads in 15 ms"
+        },
+        "grpc_code": "0"
+      }
+    }
+  },
+  "20261220T151451Z-replay-on": {
+    "direct": {
+      "on": 300
+    },
+    "seconds": 29.899245977401733,
+    "arms": {
+      "lru": {
+        "hook": {
+          "false CACHED": 300
+        },
+        "mismatches": 300,
+        "errors": 0,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 300,
+          "STATUS_CODE_ERROR": 0
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "439c075aa7e49b86",
+          "traceId": "cec9b9b33593486cba58862b1861d977",
+          "@timestamp": "2026-12-20T15:14:51.300410518Z",
+          "body": "Served 2 random ads in 0 ms"
+        },
+        "grpc_code": "0"
+      },
+      "disabled": {
+        "hook": {
+          "true STATIC": 300
+        },
+        "mismatches": 0,
+        "errors": 32,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 268,
+          "STATUS_CODE_ERROR": 32
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "92f95014009ffa66",
+          "traceId": "be3aabaf742114a1d76d2dfb3c95f1f3",
+          "@timestamp": "2026-12-20T15:14:51.308499883Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      }
+    }
+  },
+  "20261220T151551Z-paced-on": {
+    "direct": {
+      "on": 300
+    },
+    "seconds": 29.89898157119751,
+    "arms": {
+      "lru": {
+        "hook": {
+          "true STATIC": 1,
+          "true CACHED": 299
+        },
+        "mismatches": 0,
+        "errors": 28,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 272,
+          "STATUS_CODE_ERROR": 28
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "97f43e1cb89be7d2",
+          "traceId": "8473e7b206c6ce9c9b24154dc61c89ee",
+          "@timestamp": "2026-12-20T15:15:51.635772623Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      },
+      "disabled": {
+        "hook": {
+          "true STATIC": 300
+        },
+        "mismatches": 0,
+        "errors": 22,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 278,
+          "STATUS_CODE_ERROR": 22
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "063cdf40a0c5e041",
+          "traceId": "55982015ce7129886da6fbf522c1c9d2",
+          "@timestamp": "2026-12-20T15:15:51.642695668Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      }
+    }
+  },
+  "20261220T151641Z-copy-reset": {
+    "direct": {
+      "off": 300
+    },
+    "seconds": 29.899139165878296,
+    "arms": {
+      "lru": {
+        "hook": {
+          "true CACHED": 300
+        },
+        "mismatches": 300,
+        "errors": 35,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 265,
+          "STATUS_CODE_ERROR": 35
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "72e685cc9813b678",
+          "traceId": "dae58d2ec5ba9d48cc6a13152853e33e",
+          "@timestamp": "2026-12-20T15:16:42.537663891Z",
+          "body": "GetAds Failed with status Status{code=UNAVAILABLE, description=null, cause=null}"
+        },
+        "grpc_code": "14"
+      },
+      "disabled": {
+        "hook": {
+          "false STATIC": 300
+        },
+        "mismatches": 0,
+        "errors": 0,
+        "prometheus": {
+          "STATUS_CODE_UNSET": 300,
+          "STATUS_CODE_ERROR": 0
+        },
+        "matched_logs": 300,
+        "example": {
+          "spanId": "3d5098dbab7e8323",
+          "traceId": "ec577110448194194fabd3530cc5170e",
+          "@timestamp": "2026-12-20T15:16:41.91953844Z",
+          "body": "Served 2 random ads in 11 ms"
+        },
+        "grpc_code": "0"
+      }
+    }
+  }
+}
