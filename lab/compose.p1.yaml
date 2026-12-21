@@ -27,11 +27,22 @@ services:
       test: ["CMD", "pg_isready", "-U", "torin"]
       interval: 3s
       retries: 20
+  torin-init:
+    <<: *app
+    profiles: [setup]
+    restart: "no"
+    networks: [state]
+    command: ["python", "provision.py"]
   torin-api:
     <<: *app
+    environment: {PGHOST: torin-db, PGUSER: torin_api, PGDATABASE: torin}
     build: ../Torin/app
     ports: ["127.0.0.1:18000:8000"]
-    secrets: [db_password, webhook_token]
+    secrets:
+      - {source: api_db, target: db_password}
+      - webhook_token
+      - proposer_token
+      - approver_token
     depends_on:
       torin-db: {condition: service_healthy}
     healthcheck:
@@ -40,9 +51,43 @@ services:
       retries: 12
   torin-worker:
     <<: *app
+    environment: {PGHOST: torin-db, PGUSER: torin_worker, PGDATABASE: torin}
+    secrets:
+      - {source: worker_db, target: db_password}
     command: ["python", "-u", "worker.py"]
     depends_on:
       torin-api: {condition: service_healthy}
+  # Explicit one-shot lab commands only. No listener, restart loop or Docker socket.
+  torin-executor:
+    <<: *app
+    environment: {PGHOST: torin-db, PGUSER: torin_executor, PGDATABASE: torin}
+    secrets:
+      - {source: executor_db, target: db_password}
+    profiles: [recovery]
+    restart: "no"
+    networks: [state]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    command: ["python", "executor.py"]
+    volumes:
+      - ../Torin/lab/flags:/fixture:rw
+      - ./src/flagd/demo.flagd.json:/known-good.json:ro
+  torin-observer:
+    <<: *app
+    environment: {PGHOST: torin-db, PGUSER: torin_observer, PGDATABASE: torin}
+    secrets:
+      - {source: observer_db, target: db_password}
+    profiles: [recovery]
+    restart: "no"
+    image: torin-observer:local
+    build:
+      context: ../Torin/app
+      target: observer
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    command: ["python", "-u", "observer.py"]
   torin-alertmanager:
     image: quay.io/prometheus/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba
     restart: unless-stopped
@@ -60,6 +105,18 @@ volumes:
   torin-data:
   torin-notifications:
 secrets:
+  api_db:
+    file: ../Torin/lab/.runtime/api_db
+  worker_db:
+    file: ../Torin/lab/.runtime/worker_db
+  executor_db:
+    file: ../Torin/lab/.runtime/executor_db
+  observer_db:
+    file: ../Torin/lab/.runtime/observer_db
+  proposer_token:
+    file: ../Torin/lab/.runtime/proposer_token
+  approver_token:
+    file: ../Torin/lab/.runtime/approver_token
   db_password:
     file: ../Torin/lab/.runtime/db_password
   webhook_token:

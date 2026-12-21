@@ -15,6 +15,7 @@ def migrate():
         db.execute("SELECT pg_advisory_xact_lock(78101)")
         db.execute(Path(__file__).with_name("001.sql").read_text())
         db.execute(Path(__file__).with_name("002.sql").read_text())
+        db.execute(Path(__file__).with_name("003.sql").read_text())
 
 
 def ingest(db, alerts):

@@ -26,6 +26,21 @@ li{margin-bottom:.4rem}
 {% if item %}
 <h1>{{ item.service }} · Incident #{{ item.id }}</h1>
 {{ state(item) }} · {{ item.environment }} · <a href="/v1/incidents/{{ item.id }}">JSON</a>
+{% if item.actions %}
+<h2>Recovery</h2>
+{% for a in item.actions %}
+<details open>
+<summary><b>Action #{{ a.id }} · {{ a.state }}</b> {{ a.plan.target }} · {{ a.plan.expected }} → {{ a.plan.desired }}</summary>
+<p>{{ a.plan.impact }}. Run #{{ a.investigation_id }} · expires {{ a.expires_at }}</p>
+<a href="/v1/actions/{{ a.id }}">Approval record</a> ·
+<a href="/v1/observations/{{ a.session_id }}">Independent measurements</a>
+<pre>{{ a.revision }}</pre>
+{% for e in a.events.values() %}
+<p>{{ e.recorded_at }} · {{ e.actor }} · {{ e.stage }} · <b>{{ e.outcome }}</b></p>
+{% endfor %}
+</details>
+{% endfor %}
+{% endif %}
 <h2>Investigations</h2>
 {% for run in item.investigations %}
 <details {% if loop.first %}open{% endif %}>

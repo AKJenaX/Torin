@@ -4,6 +4,8 @@ from ranking import assess, validate, VERSION
 
 
 def run(db, incident_id, event_id):
+    # A new run supersedes an approval. Serialize publication with the final fixture check.
+    db.execute("SELECT pg_advisory_xact_lock(78105)")
     # Only finished jobs have stable snapshots. Never read from a different incident.
     event = db.execute("""
         SELECT j.event_id, c.environment, c.service, c.alert_name,

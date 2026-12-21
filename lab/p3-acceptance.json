@@ -1,0 +1,259 @@
+{
+  "scope": "P3 local P0 Ad fixture. Simulated proposer and approver roles on one lab host.",
+  "action": {
+    "id": 1,
+    "incident_id": 2,
+    "investigation_id": 2,
+    "session_id": "5ab4ecb5-040c-41b5-ba2c-c2c625e460b2",
+    "baseline_id": 6,
+    "fault_id": 9,
+    "created_at": "2026-12-21T05:04:50.937536+00:00",
+    "expires_at": "2026-12-21T05:06:50.926935+00:00",
+    "revision": "0cf09514f9d45da0068729248773f6523140f1a43489fffcf4f88e4f98869657",
+    "plan": {
+      "actor": "proposer",
+      "after": "0cb894e0df03c8827f84dd9b4c6fad2ab04f71090a051d6d01cbac9c6be84acb",
+      "event": 7,
+      "fault": 9,
+      "action": "restore_ad_flag",
+      "before": "64cdc07cd5facd8dc623ad5a5981467c45a6cb859b4c62a758a142e68b992467",
+      "impact": "Disable injected GetAds errors without restarting Ad or flagd",
+      "target": "p0/ad/adFailure",
+      "verify": {
+        "calls": 300,
+        "errors": 0,
+        "version": "ad-verify-v1",
+        "windows": 2,
+        "max_rate": 12.5,
+        "min_rate": 7.5,
+        "max_p95_ms": 500,
+        "settle_seconds": 15
+      },
+      "desired": "off",
+      "expires": 1797829610.926935,
+      "session": "5ab4ecb5-040c-41b5-ba2c-c2c625e460b2",
+      "baseline": 6,
+      "expected": "on",
+      "incident": 2,
+      "request_id": "4422a050-1e34-4020-8cdb-5078dbbdc68e",
+      "investigation": 2,
+      "report_sha256": "24115d260f3bedb9286e3f0cc0ebdd22516b504ffccfc2f4847b121becbfb0f0",
+      "evidence_sha256": "10e0bc73dfa77d4c2512b034f55e63fbf311ed87925a7b46bb693f3b22132aee"
+    },
+    "request_id": "4422a050-1e34-4020-8cdb-5078dbbdc68e",
+    "events": {
+      "decision": {
+        "action_id": 1,
+        "stage": "decision",
+        "outcome": "approved",
+        "actor": "approver",
+        "recorded_at": "2026-12-21T05:05:02.322587+00:00",
+        "detail": {
+          "revision": "0cf09514f9d45da0068729248773f6523140f1a43489fffcf4f88e4f98869657"
+        }
+      },
+      "claim": {
+        "action_id": 1,
+        "stage": "claim",
+        "outcome": "executing",
+        "actor": "executor",
+        "recorded_at": "2026-12-21T05:05:05.825843+00:00",
+        "detail": {
+          "before": "64cdc07cd5facd8dc623ad5a5981467c45a6cb859b4c62a758a142e68b992467",
+          "revision": "0cf09514f9d45da0068729248773f6523140f1a43489fffcf4f88e4f98869657"
+        }
+      },
+      "receipt": {
+        "action_id": 1,
+        "stage": "receipt",
+        "outcome": "applied",
+        "actor": "executor",
+        "recorded_at": "2026-12-21T05:05:05.904656+00:00",
+        "detail": {
+          "observed": "0cb894e0df03c8827f84dd9b4c6fad2ab04f71090a051d6d01cbac9c6be84acb",
+          "revision": "0cf09514f9d45da0068729248773f6523140f1a43489fffcf4f88e4f98869657"
+        }
+      },
+      "verification": {
+        "action_id": 1,
+        "stage": "verification",
+        "outcome": "verified",
+        "actor": "observer",
+        "recorded_at": "2026-12-21T05:06:39.630933+00:00",
+        "detail": {
+          "fault": 9,
+          "windows": [
+            12,
+            13
+          ],
+          "baseline": 6,
+          "sustained": true,
+          "classifications": [
+            "healthy",
+            "healthy"
+          ]
+        }
+      }
+    },
+    "state": "verified"
+  },
+  "observations": [
+    {
+      "id": 6,
+      "session_id": "5ab4ecb5-040c-41b5-ba2c-c2c625e460b2",
+      "started_at": "2026-12-21T05:02:39.673060+00:00",
+      "ended_at": "2026-12-21T05:03:09.576379+00:00",
+      "sample": {
+        "age": 3.413378953933716,
+        "flag": false,
+        "rate": 8.800352014080563,
+        "calls": 300,
+        "ratio": 0.0,
+        "errors": 0,
+        "p95_ms": 2.5333333333333345,
+        "seconds": 29.903316853000092,
+        "initial_flag": false,
+        "other_errors": 0,
+        "example_trace": "5afe5880596c6d23d15619b5bdcc2010"
+      }
+    },
+    {
+      "id": 7,
+      "session_id": "5ab4ecb5-040c-41b5-ba2c-c2c625e460b2",
+      "started_at": "2026-12-21T05:03:09.678741+00:00",
+      "ended_at": "2026-12-21T05:03:39.581896+00:00",
+      "sample": {
+        "age": 3.419896125793457,
+        "flag": true,
+        "rate": 10.035300000000001,
+        "calls": 300,
+        "ratio": 0.023447231273604173,
+        "errors": 13,
+        "p95_ms": 3.1483977272727266,
+        "seconds": 29.903158458999997,
+        "error_trace": "6ed8c5ea376cbcdc51705ec683f57da6",
+        "initial_flag": false,
+        "other_errors": 0,
+        "example_trace": "02989cc8723d6f4e2f3f5d0974c8770d"
+      }
+    },
+    {
+      "id": 8,
+      "session_id": "5ab4ecb5-040c-41b5-ba2c-c2c625e460b2",
+      "started_at": "2026-12-21T05:03:39.684926+00:00",
+      "ended_at": "2026-12-21T05:04:09.588453+00:00",
+      "sample": {
+        "age": 3.425452947616577,
+        "flag": true,
+        "rate": 10.039598416063358,
+        "calls": 300,
+        "ratio": 0.10756972111553784,
+        "errors": 35,
+        "p95_ms": 2.556249999999996,
+        "seconds": 29.90352761300005,
+        "error_trace": "28528dc85c7636b15a8049a4a03f17fd",
+        "initial_flag": true,
+        "other_errors": 0,
+        "example_trace": "076342a86f11e554d7adebaf0bb2c5d3"
+      }
+    },
+    {
+      "id": 9,
+      "session_id": "5ab4ecb5-040c-41b5-ba2c-c2c625e460b2",
+      "started_at": "2026-12-21T05:04:09.651232+00:00",
+      "ended_at": "2026-12-21T05:04:39.556045+00:00",
+      "sample": {
+        "age": 3.393044948577881,
+        "flag": true,
+        "rate": 10.00040001600064,
+        "calls": 300,
+        "ratio": 0.088,
+        "errors": 21,
+        "p95_ms": 2.0833333333333255,
+        "seconds": 29.904818765000073,
+        "error_trace": "bca1494219cf8f8ee5fbd10022013b56",
+        "initial_flag": true,
+        "other_errors": 0,
+        "example_trace": "b2ca6e62743f9e73cf711a368e358580"
+      }
+    },
+    {
+      "id": 10,
+      "session_id": "5ab4ecb5-040c-41b5-ba2c-c2c625e460b2",
+      "started_at": "2026-12-21T05:04:39.661872+00:00",
+      "ended_at": "2026-12-21T05:05:09.565610+00:00",
+      "sample": {
+        "age": 3.4026098251342773,
+        "flag": false,
+        "rate": 10.040000000000001,
+        "calls": 300,
+        "ratio": 0.09163346613545817,
+        "errors": 24,
+        "p95_ms": 2.804761904761903,
+        "seconds": 29.903736140999968,
+        "error_trace": "9da61010bf86a3848eebb710b6064226",
+        "initial_flag": true,
+        "other_errors": 0,
+        "example_trace": "f279529ff23e1fb886dfac269ccb07d5"
+      }
+    },
+    {
+      "id": 11,
+      "session_id": "5ab4ecb5-040c-41b5-ba2c-c2c625e460b2",
+      "started_at": "2026-12-21T05:05:09.648943+00:00",
+      "ended_at": "2026-12-21T05:05:39.553196+00:00",
+      "sample": {
+        "age": 3.3911960124969482,
+        "flag": false,
+        "rate": 10.00040001600064,
+        "calls": 300,
+        "ratio": 0.004,
+        "errors": 0,
+        "p95_ms": 2.6875,
+        "seconds": 29.904253755000013,
+        "initial_flag": false,
+        "other_errors": 0,
+        "example_trace": "68c221882003a0c9f3c7ada830c98da1"
+      }
+    },
+    {
+      "id": 12,
+      "session_id": "5ab4ecb5-040c-41b5-ba2c-c2c625e460b2",
+      "started_at": "2026-12-21T05:05:39.620351+00:00",
+      "ended_at": "2026-12-21T05:06:09.524064+00:00",
+      "sample": {
+        "age": 3.3610639572143555,
+        "flag": false,
+        "rate": 10.039598416063358,
+        "calls": 300,
+        "ratio": 0.0,
+        "errors": 0,
+        "p95_ms": 2.8047619047619,
+        "seconds": 29.903716075000034,
+        "initial_flag": false,
+        "other_errors": 0,
+        "example_trace": "312631520943aafa7688d5f761abbe5d"
+      }
+    },
+    {
+      "id": 13,
+      "session_id": "5ab4ecb5-040c-41b5-ba2c-c2c625e460b2",
+      "started_at": "2026-12-21T05:06:09.604539+00:00",
+      "ended_at": "2026-12-21T05:06:39.507787+00:00",
+      "sample": {
+        "age": 3.3447868824005127,
+        "flag": false,
+        "rate": 10.0,
+        "calls": 300,
+        "ratio": 0.0,
+        "errors": 0,
+        "p95_ms": 2.958333333333332,
+        "seconds": 29.903248641000005,
+        "initial_flag": false,
+        "other_errors": 0,
+        "example_trace": "b782428bf3bd1e0cc0b39d8b5283fd8d"
+      }
+    }
+  ],
+  "alert_cleared_at": "2026-12-21T05:05:23.222000+00:00"
+}
