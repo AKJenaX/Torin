@@ -12,6 +12,7 @@ from psycopg.types.json import Jsonb
 from evidence import METRICS
 from recovery import VERIFY, classify, event, windows
 from store import connect
+from verification import verdict
 
 FLAG = "http://flagd:8013/flagd.evaluation.v1.Service/ResolveBoolean"
 PROM = "http://prometheus:9090/api/v1/query"
@@ -96,16 +97,7 @@ def verify(db, session):
     after = [s for s in samples if s["started_at"] >= boundary][:VERIFY["windows"]]
     if len(after) < VERIFY["windows"] and row["current_time"] < boundary + timedelta(seconds=120):
         return None
-    states = [classify(s["sample"], baseline["sample"]) for s in after]
-    sustained = (len(after) == VERIFY["windows"] and
-                 after[0]["started_at"] <= boundary + timedelta(seconds=35) and
-                 timedelta(0) <= after[1]["started_at"]-after[0]["ended_at"] <= timedelta(seconds=4))
-    if not sustained or "inconclusive" in states:
-        result = "inconclusive"
-    elif all(s == "healthy" for s in states):
-        result = "verified"
-    else:
-        result = "failed"
+    result, states, sustained = verdict(after, baseline, boundary)
     event(db, row["id"], "verification", result, "observer",
           dict(baseline=row["baseline_id"], fault=row["fault_id"],
                windows=[s["id"] for s in after], classifications=states, sustained=sustained))

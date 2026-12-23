@@ -1,12 +1,12 @@
 """P0 Ad policy and durable decision records. No fixture write access here."""
 import hashlib
 import json
-import math
 from datetime import timedelta
 
 from psycopg.types.json import Jsonb
 
 import ranking
+from verification import VERIFY, classify
 
 # Exact pinned LF and CRLF files, with only adFailure.defaultVariant switched on.
 REVISIONS = {
@@ -16,8 +16,6 @@ REVISIONS = {
         "15416e2c818eb5b44cea168957b9a7a1a20c48323c5b2014e96ec91b676511d6",
 }
 LOCK = 78103
-VERIFY = dict(version="ad-verify-v1", settle_seconds=15, windows=2, calls=300,
-              min_rate=7.5, max_rate=12.5, max_p95_ms=500, errors=0)
 
 
 class Conflict(Exception):
@@ -31,28 +29,6 @@ def require(condition, message):
 
 def digest(data):
     return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-
-
-def classify(s, baseline=None):
-    """Classify measurements without consulting the command, receipt or alert state."""
-    try:
-        rate, ratio, latency = s["rate"], s["ratio"], s["p95_ms"]
-        if not (all(math.isfinite(v) for v in (rate, ratio, latency, s["age"]))
-                and 0 <= s["age"] <= 12 and 0 <= ratio <= 1 and latency >= 0
-                and s["calls"] == VERIFY["calls"] and 29 <= s["seconds"] <= 32
-                and VERIFY["min_rate"] <= rate <= VERIFY["max_rate"]
-                and s["other_errors"] == 0 and 0 <= s["errors"] <= s["calls"]
-                and type(s["flag"]) is bool and s["flag"] is s["initial_flag"]):
-            return "inconclusive"
-        if baseline and not .75 <= rate / baseline["rate"] <= 1.25:
-            return "inconclusive"
-        if not s["flag"] and s["errors"] == 0 and ratio == 0 and latency <= VERIFY["max_p95_ms"]:
-            return "healthy"
-        if s["flag"] and s["errors"] > 0 and ratio > .04:
-            return "fault"
-        return "degraded"
-    except (KeyError, TypeError, ValueError, ZeroDivisionError):
-        return "inconclusive"
 
 
 def current_run(db, incident):

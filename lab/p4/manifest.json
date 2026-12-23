@@ -1,0 +1,21 @@
+{
+  "revision": "p4-ad-v1",
+  "demo": {"tag":"3.2.0","commit":"a099e92e31106ccd7466378655365bcafbfd5ccf"},
+  "scope": {"environment":"p0","service":"ad","rpc":"oteldemo.AdService/GetAds"},
+  "seeds": [17, 41],
+  "calls": 300,
+  "rate": 10,
+  "onset_jitter_seconds": [2, 12],
+  "timeout_seconds": 90,
+  "scenarios": {
+    "healthy": {"flag":null,"alert":null,"control":"negative"},
+    "confounder": {"flag":"adHighCpu","alert":null,"control":"negative"},
+    "restore": {"flag":"adFailure","alert":"AdHighErrorRate","expected":"verified"},
+    "dropout": {"flag":"adFailure","alert":"AdHighErrorRate","expected":"inconclusive"}
+  },
+  "offline_controls": {
+    "healthy":"healthy", "outage":"fault", "noop":"failed", "probe_error":"inconclusive",
+    "load_drop":"inconclusive", "telemetry_loss":"inconclusive", "stale":"inconclusive",
+    "restore":"verified", "missing_window":"inconclusive"
+  }
+}

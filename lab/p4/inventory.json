@@ -1,0 +1,350 @@
+{
+  "scout": "v1.28.0",
+  "images": {
+    "otel-collector": {
+      "ref": "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f",
+      "id": "sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f",
+      "platform": "linux/amd64",
+      "sbom": {
+        "count": 1095,
+        "missing_license": 1095,
+        "families": {
+          "pkg:golang": 1095
+        },
+        "components_sha256": "b4b841477f336f5c2be3d144c787906f749917b43de6b2f581d6d9c5e6242bb5"
+      }
+    },
+    "ad": {
+      "ref": "ghcr.io/open-telemetry/demo@sha256:06ea9fcbcba6f680db0f962c595f75c656f31731dad3cbb6ffa3958e5ad2fbbb",
+      "id": "sha256:06ea9fcbcba6f680db0f962c595f75c656f31731dad3cbb6ffa3958e5ad2fbbb",
+      "platform": "linux/amd64",
+      "sbom": {
+        "count": 273,
+        "missing_license": 85,
+        "families": {
+          "pkg:deb": 175,
+          "pkg:generic": 5,
+          "pkg:maven": 93
+        },
+        "components_sha256": "acd8049a277cae37b3f35b073a63ab5ecafc4fe419707f13aac24e7d0be83aa0"
+      }
+    },
+    "opamp-server": {
+      "ref": "ghcr.io/open-telemetry/demo@sha256:e0244ecd8725be56d7ff13ac4ba476f5687d337569c8ae814e4a1d9072e9fe0e",
+      "id": "sha256:e0244ecd8725be56d7ff13ac4ba476f5687d337569c8ae814e4a1d9072e9fe0e",
+      "platform": "linux/amd64",
+      "sbom": {
+        "count": 40,
+        "missing_license": 20,
+        "families": {
+          "pkg:apk": 20,
+          "pkg:golang": 20
+        },
+        "components_sha256": "c75a493d0fb1bec3ebc18def946e424f48215788a6da349088a130a2445d1e30"
+      }
+    },
+    "opensearch": {
+      "ref": "ghcr.io/open-telemetry/demo@sha256:5555f98438d2cd4b4b9534b18e651194b788ffd22a4cf082e4af193498c950e6",
+      "id": "sha256:5555f98438d2cd4b4b9534b18e651194b788ffd22a4cf082e4af193498c950e6",
+      "platform": "linux/amd64",
+      "sbom": {
+        "count": 781,
+        "missing_license": 555,
+        "families": {
+          "pkg:generic": 1,
+          "pkg:maven": 637,
+          "pkg:pypi": 3,
+          "pkg:rpm": 140
+        },
+        "components_sha256": "9c3d0b7509552793b0c5053d2c7d78e0b2b4c1b586e87d5e1910f995295815ac"
+      }
+    },
+    "jaeger": {
+      "ref": "quay.io/jaegertracing/jaeger@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
+      "id": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
+      "platform": "linux/amd64",
+      "sbom": {
+        "count": 353,
+        "missing_license": 333,
+        "families": {
+          "pkg:apk": 20,
+          "pkg:golang": 333
+        },
+        "components_sha256": "0734b8119df53a661299bef729e666bbe6c32d66f8415f386152366ba5e29668"
+      }
+    },
+    "prometheus": {
+      "ref": "quay.io/prometheus/prometheus@sha256:9332054523223e2ddc18d8101799d54a4a8d823b030c53216f063a6c117773cd",
+      "id": "sha256:9332054523223e2ddc18d8101799d54a4a8d823b030c53216f063a6c117773cd",
+      "platform": "linux/amd64",
+      "sbom": {
+        "count": 245,
+        "missing_license": 245,
+        "families": {
+          "pkg:generic": 1,
+          "pkg:golang": 244
+        },
+        "components_sha256": "77afdee33577808bbbec4eb1a33fd9d57a9805f391e7c70fde772a2f4808a306"
+      }
+    },
+    "flagd": {
+      "ref": "ghcr.io/open-feature/flagd@sha256:ff8a3331927805db001af431d27580a404e3dbcdcc1b94426984c46f7564d808",
+      "id": "sha256:ff8a3331927805db001af431d27580a404e3dbcdcc1b94426984c46f7564d808",
+      "platform": "linux/amd64",
+      "sbom": {
+        "count": 198,
+        "missing_license": 195,
+        "families": {
+          "pkg:deb": 6,
+          "pkg:golang": 192
+        },
+        "components_sha256": "69403f2bf2af3676eb9ed3d134868a26d1af5af305a192034db66a6c7ac56e76"
+      }
+    },
+    "torin-db": {
+      "ref": "postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+      "id": "sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+      "platform": "linux/amd64",
+      "sbom": {
+        "count": 66,
+        "missing_license": 7,
+        "families": {
+          "pkg:apk": 61,
+          "pkg:generic": 1,
+          "pkg:golang": 4
+        },
+        "components_sha256": "edea587d130f26019d2c4f6a45b39a068a1d567ed010bfc480dbaae6593ef98d"
+      }
+    },
+    "torin-alertmanager": {
+      "ref": "quay.io/prometheus/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba",
+      "id": "sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba",
+      "platform": "linux/amd64",
+      "sbom": {
+        "count": 89,
+        "missing_license": 89,
+        "families": {
+          "pkg:generic": 1,
+          "pkg:golang": 88
+        },
+        "components_sha256": "961338d7a766ffcc989eeab606e9e30f701f9488473a45003ce49359920d04f7"
+      }
+    },
+    "app": {
+      "ref": "torin-p1:local",
+      "id": "sha256:6a48e5ceeb6124db20f033a4e079482dd008f50755cd730973025048ce74b655",
+      "platform": "linux/amd64",
+      "sbom": {
+        "count": 153,
+        "missing_license": 20,
+        "families": {
+          "pkg:deb": 122,
+          "pkg:generic": 4,
+          "pkg:pypi": 21,
+          "pkg:rpm": 6
+        },
+        "components_sha256": "403a2db604cb9e9d95eef2a88b723eefb5a0142973b83471d106e703a48ac687"
+      },
+      "runtime": {
+        "python": "3.12.16",
+        "pip_check": "passed",
+        "packages": {
+          "annotated-doc": [
+            "0.0.7",
+            "MIT"
+          ],
+          "annotated-types": [
+            "0.8.0",
+            "MIT"
+          ],
+          "anyio": [
+            "4.16.0",
+            "MIT"
+          ],
+          "certifi": [
+            "2026.11.20",
+            "Mozilla Public License 2.0 (MPL 2.0)"
+          ],
+          "click": [
+            "8.5.1",
+            "BSD-3-Clause"
+          ],
+          "fastapi": [
+            "0.135.3",
+            "MIT"
+          ],
+          "h11": [
+            "0.16.0",
+            "MIT License"
+          ],
+          "httpcore": [
+            "1.0.9",
+            "BSD-3-Clause"
+          ],
+          "httpx": [
+            "0.28.1",
+            "BSD License"
+          ],
+          "idna": [
+            "3.22",
+            "BSD-3-Clause"
+          ],
+          "Jinja2": [
+            "3.1.6",
+            "BSD License"
+          ],
+          "MarkupSafe": [
+            "3.0.4",
+            "BSD-3-Clause"
+          ],
+          "pip": [
+            "25.0.1",
+            "MIT License"
+          ],
+          "psycopg": [
+            "3.3.3",
+            "LGPL-3.0-only"
+          ],
+          "psycopg-binary": [
+            "3.3.3",
+            "LGPL-3.0-only"
+          ],
+          "pydantic": [
+            "2.14.4",
+            "MIT"
+          ],
+          "pydantic_core": [
+            "2.50.5",
+            "MIT"
+          ],
+          "starlette": [
+            "1.11.2",
+            "BSD-3-Clause"
+          ],
+          "typing-inspection": [
+            "0.4.5",
+            "MIT"
+          ],
+          "typing_extensions": [
+            "4.16.0",
+            "PSF-2.0"
+          ],
+          "uvicorn": [
+            "0.44.0",
+            "BSD-3-Clause"
+          ]
+        }
+      }
+    },
+    "observer": {
+      "ref": "torin-observer:local",
+      "id": "sha256:e91c92126fde6fc7de75a224e980e222ac82ef7f30e6dcada672bce673910e08",
+      "platform": "linux/amd64",
+      "sbom": {
+        "count": 154,
+        "missing_license": 20,
+        "families": {
+          "pkg:deb": 122,
+          "pkg:generic": 4,
+          "pkg:pypi": 22,
+          "pkg:rpm": 6
+        },
+        "components_sha256": "3f7fcc9aa8ef144de6ffb050cc96c4f7b17af27b45387badbf14020a8b5cb459"
+      },
+      "runtime": {
+        "python": "3.12.16",
+        "pip_check": "passed",
+        "packages": {
+          "annotated-doc": [
+            "0.0.7",
+            "MIT"
+          ],
+          "annotated-types": [
+            "0.8.0",
+            "MIT"
+          ],
+          "anyio": [
+            "4.16.0",
+            "MIT"
+          ],
+          "certifi": [
+            "2026.11.20",
+            "Mozilla Public License 2.0 (MPL 2.0)"
+          ],
+          "click": [
+            "8.5.1",
+            "BSD-3-Clause"
+          ],
+          "fastapi": [
+            "0.135.3",
+            "MIT"
+          ],
+          "grpcio": [
+            "1.86.1",
+            "Apache-2.0"
+          ],
+          "h11": [
+            "0.16.0",
+            "MIT License"
+          ],
+          "httpcore": [
+            "1.0.9",
+            "BSD-3-Clause"
+          ],
+          "httpx": [
+            "0.28.1",
+            "BSD License"
+          ],
+          "idna": [
+            "3.22",
+            "BSD-3-Clause"
+          ],
+          "Jinja2": [
+            "3.1.6",
+            "BSD License"
+          ],
+          "MarkupSafe": [
+            "3.0.4",
+            "BSD-3-Clause"
+          ],
+          "pip": [
+            "25.0.1",
+            "MIT License"
+          ],
+          "psycopg": [
+            "3.3.3",
+            "LGPL-3.0-only"
+          ],
+          "psycopg-binary": [
+            "3.3.3",
+            "LGPL-3.0-only"
+          ],
+          "pydantic": [
+            "2.14.4",
+            "MIT"
+          ],
+          "pydantic_core": [
+            "2.50.5",
+            "MIT"
+          ],
+          "starlette": [
+            "1.11.2",
+            "BSD-3-Clause"
+          ],
+          "typing-inspection": [
+            "0.4.5",
+            "MIT"
+          ],
+          "typing_extensions": [
+            "4.16.0",
+            "PSF-2.0"
+          ],
+          "uvicorn": [
+            "0.44.0",
+            "BSD-3-Clause"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+run,case,seed,valid,ad_cpu,approval_s,attempted,claims,collection_attempts,db_growth,decision_s,detection_s,diagnosis,errors,execution_to_verified_s,expected_outcome,exposure_s,fn,fp,harness_error,health,held_calls,held_errors,investigation_s,joined,missing_metrics,observer_windows,opposition,other_v1,positive,post_errors,recovery_s,state,tn,top1,top2,tp,valid_report,verification_calls,verification_errors,webhooks
+20261222T182947640527Z-healthy-17,healthy,17,True,8.85,,False,,,0,,,,0,,,59.812,0,0,,11,,,,,,,,0,False,0,,control,1,,,0,,,,0
+20261222T183101358611Z-confounder-17,confounder,17,True,404.65,,False,,,0,,,,0,,,60.038,0,0,,12,,,,,,,,0,False,0,,control,1,,,0,,,,0
+20261222T183215275631Z-healthy-41,healthy,41,True,2.62,,False,,,0,,,,0,,,59.811,0,0,,11,,,,,,,,0,False,0,,control,1,,,0,,,,0
+20261222T183326893952Z-confounder-41,confounder,41,True,404.72,,False,,,0,,,,0,,,60.11,0,0,,12,,,,,,,,0,False,0,,control,1,,,0,,,,0
+20261222T183438839794Z-restore-17,restore,17,False,,,,,,,,,,,,,,,,HTTPError,,,,,,,,,,,,,,,,,,,,,
+20261222T183737161876Z-restore-17,restore,17,True,,12.751,True,6,2,65536,99.811,31.943,ad/GetAds unavailable,,99.811,True,230.167,0,0,,43,600,72,4.571,True,0,9,3,163,True,0,198.258,verified,0,True,True,1,True,600,0,2
+20261222T184257032875Z-dropout-17,dropout,17,True,,16.42,True,6,1,8192,98.765,36.758,ad/GetAds unavailable,,,True,230.684,0,0,,43,600,67,2.431,True,2,9,3,163,True,0,,inconclusive,0,True,True,1,True,600,0,2
+20261222T184823473043Z-restore-41,restore,41,True,,13.888,True,6,1,8192,103.569,36.823,ad/GetAds unavailable,,103.569,True,241.684,0,0,,44,600,62,1.982,True,0,9,3,164,True,0,204.517,verified,0,True,True,1,True,600,0,2
+20261222T185355774881Z-dropout-41,dropout,41,True,,21.616,True,6,1,24576,91.025,30.052,ad/GetAds unavailable,,,True,233.1,0,0,,43,600,55,2.644,True,2,8,3,164,True,0,,inconclusive,0,True,True,1,True,600,0,2

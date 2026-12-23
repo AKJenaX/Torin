@@ -1,0 +1,523 @@
+{
+  "counterfactuals": {
+    "healthy": "healthy",
+    "load_drop": "inconclusive",
+    "missing_window": "inconclusive",
+    "noop": "failed",
+    "outage": "fault",
+    "probe_error": "inconclusive",
+    "restore": "verified",
+    "stale": "inconclusive",
+    "telemetry_loss": "inconclusive"
+  },
+  "held_out": [
+    {
+      "answer": "inventory/Downstream failure or delay",
+      "case": "leaf",
+      "correct": true,
+      "decision": {
+        "abstain": false,
+        "order": [
+          "inventory/Downstream failure or delay",
+          "ad/GetAds unavailable",
+          "catalog/Downstream failure or delay",
+          "ad/Slow GetAds"
+        ]
+      },
+      "expected": "inventory/Downstream failure or delay",
+      "input_sha256": "44b4ba0c0cdd34ed0d7de53171c6788e276870c98d775f87c2fade30fa1f04d1",
+      "valid": true
+    },
+    {
+      "answer": "ad/GetAds unavailable",
+      "case": "benign",
+      "correct": true,
+      "decision": {
+        "abstain": false,
+        "order": [
+          "ad/GetAds unavailable",
+          "catalog/Downstream failure or delay",
+          "inventory/Downstream failure or delay",
+          "ad/Slow GetAds"
+        ]
+      },
+      "expected": "ad/GetAds unavailable",
+      "input_sha256": "cad05badfc8bb5f15a2e8dcff4b8406fe0052eea84df8cfebba7a3498569378c",
+      "valid": true
+    },
+    {
+      "answer": "insufficient_evidence",
+      "case": "ambiguous",
+      "correct": true,
+      "decision": {
+        "abstain": true,
+        "order": [
+          "inventory/Downstream failure or delay",
+          "pricing/Downstream failure or delay",
+          "ad/GetAds unavailable",
+          "catalog/Downstream failure or delay",
+          "ad/Slow GetAds"
+        ]
+      },
+      "expected": "insufficient_evidence",
+      "input_sha256": "4a20e7a53bc6783e8405f3f03e131e7fe20b4f4cbbf58f14d3d292cccde4cac0",
+      "valid": true
+    }
+  ],
+  "inputs": {
+    "20261222T182947640527Z-healthy-17.json": "fd9c868a1e53cc967873c2cf1e014e9f4dd47e4d01f174367da6fe2f27bc8036",
+    "20261222T183101358611Z-confounder-17.json": "0d5f8dd9da3728a244f8df1ae8ef99af0f641a2a7e63432ee692d72aefba84f5",
+    "20261222T183215275631Z-healthy-41.json": "5a5d99f64c8db442a82542b9e5f17695f8abc1dac045efdcfd91c7a089d839d7",
+    "20261222T183326893952Z-confounder-41.json": "ab15346025969f785d532cfe75e18a568675e80e5dd7434405dd535ddfbd0f98",
+    "20261222T183438839794Z-restore-17.json": "a7606550bac0f05366f46953b5b3a85125e5f7a8d51f7db8446273e382837ff2",
+    "20261222T183737161876Z-restore-17.json": "6e04cf2c456114ef3a0752f332d40b83e79d75222f8fd4d3c9aa5abc592aae71",
+    "20261222T184257032875Z-dropout-17.json": "64fb9e7561247f4a10ee2d81552c373b93f2a409e82e0c9ee6cdae33e4bbb5f3",
+    "20261222T184823473043Z-restore-41.json": "42c46e8b2eb980fa555bfa1cf6fa02f9506df509d71788b9cf9f0669e7524369",
+    "20261222T185355774881Z-dropout-41.json": "2d1978358fd5a5c9b1519829425b64e75ac4eeb9d6f7b50a6731d692c6eb95c6",
+    "profile-20261222T182341450844Z.json": "31ed7d3a103876bd3757beea8f9f72809c604a2fb98d6f774dc00cfb405b3471"
+  },
+  "paired": {
+    "baseline": {
+      "abstained": 10,
+      "accepted_correct": 16,
+      "cached": 0,
+      "correct": 16,
+      "false_rank": 0,
+      "labeled": 6,
+      "missed_rank": 0,
+      "p50_ms": 0.49,
+      "p95_ms": 2.648,
+      "tokens": 0,
+      "top1": 6,
+      "top2": 6,
+      "total": 16,
+      "total_ms": 10.4,
+      "valid": 16,
+      "wrong_ranked": 0
+    },
+    "model": {
+      "abstained": 16,
+      "accepted_correct": 8,
+      "cached": 4928,
+      "correct": 10,
+      "false_rank": 0,
+      "labeled": 6,
+      "missed_rank": 6,
+      "p50_ms": 19551.411,
+      "p95_ms": 141643.466,
+      "tokens": 6090,
+      "top1": 0,
+      "top2": 0,
+      "total": 16,
+      "total_ms": 457732.6,
+      "valid": 8,
+      "wrong_ranked": 0
+    }
+  },
+  "profile": {
+    "enabled": {
+      "cpu_percent": 25.06,
+      "errors": 0,
+      "latency_ms": {
+        "mean": 4.347,
+        "n": 600,
+        "p50": 4.183,
+        "p95": 4.936
+      },
+      "pg_growth": 0,
+      "rate": 10.03187,
+      "rss_kib": 2024514.67,
+      "samples": 6,
+      "writable_growth": 1216512
+    },
+    "fixture": {
+      "cpu_percent": 12.05,
+      "errors": 0,
+      "latency_ms": {
+        "mean": 5.004,
+        "n": 600,
+        "p50": 4.74,
+        "p95": 5.671
+      },
+      "pg_growth": null,
+      "rate": 10.0316,
+      "rss_kib": 1808669.33,
+      "samples": 6,
+      "writable_growth": 1216512
+    }
+  },
+  "revision": "p4-ad-v1",
+  "rows": [
+    {
+      "ad_cpu": 8.85,
+      "attempted": false,
+      "case": "healthy",
+      "db_growth": 0,
+      "errors": 0,
+      "exposure_s": 59.812,
+      "fn": 0,
+      "fp": 0,
+      "health": 11,
+      "other_v1": 0,
+      "positive": false,
+      "post_errors": 0,
+      "run": "20261222T182947640527Z-healthy-17",
+      "seed": 17,
+      "state": "control",
+      "tn": 1,
+      "tp": 0,
+      "valid": true,
+      "webhooks": 0
+    },
+    {
+      "ad_cpu": 404.65,
+      "attempted": false,
+      "case": "confounder",
+      "db_growth": 0,
+      "errors": 0,
+      "exposure_s": 60.038,
+      "fn": 0,
+      "fp": 0,
+      "health": 12,
+      "other_v1": 0,
+      "positive": false,
+      "post_errors": 0,
+      "run": "20261222T183101358611Z-confounder-17",
+      "seed": 17,
+      "state": "control",
+      "tn": 1,
+      "tp": 0,
+      "valid": true,
+      "webhooks": 0
+    },
+    {
+      "ad_cpu": 2.62,
+      "attempted": false,
+      "case": "healthy",
+      "db_growth": 0,
+      "errors": 0,
+      "exposure_s": 59.811,
+      "fn": 0,
+      "fp": 0,
+      "health": 11,
+      "other_v1": 0,
+      "positive": false,
+      "post_errors": 0,
+      "run": "20261222T183215275631Z-healthy-41",
+      "seed": 41,
+      "state": "control",
+      "tn": 1,
+      "tp": 0,
+      "valid": true,
+      "webhooks": 0
+    },
+    {
+      "ad_cpu": 404.72,
+      "attempted": false,
+      "case": "confounder",
+      "db_growth": 0,
+      "errors": 0,
+      "exposure_s": 60.11,
+      "fn": 0,
+      "fp": 0,
+      "health": 12,
+      "other_v1": 0,
+      "positive": false,
+      "post_errors": 0,
+      "run": "20261222T183326893952Z-confounder-41",
+      "seed": 41,
+      "state": "control",
+      "tn": 1,
+      "tp": 0,
+      "valid": true,
+      "webhooks": 0
+    },
+    {
+      "case": "restore",
+      "harness_error": "HTTPError",
+      "run": "20261222T183438839794Z-restore-17",
+      "seed": 17,
+      "valid": false
+    },
+    {
+      "approval_s": 12.751,
+      "attempted": true,
+      "case": "restore",
+      "claims": 6,
+      "collection_attempts": 2,
+      "db_growth": 65536,
+      "decision_s": 99.811,
+      "detection_s": 31.943,
+      "diagnosis": "ad/GetAds unavailable",
+      "execution_to_verified_s": 99.811,
+      "expected_outcome": true,
+      "exposure_s": 230.167,
+      "fn": 0,
+      "fp": 0,
+      "health": 43,
+      "held_calls": 600,
+      "held_errors": 72,
+      "investigation_s": 4.571,
+      "joined": true,
+      "missing_metrics": 0,
+      "observer_windows": 9,
+      "opposition": 3,
+      "other_v1": 163,
+      "positive": true,
+      "post_errors": 0,
+      "recovery_s": 198.258,
+      "run": "20261222T183737161876Z-restore-17",
+      "seed": 17,
+      "state": "verified",
+      "tn": 0,
+      "top1": true,
+      "top2": true,
+      "tp": 1,
+      "valid": true,
+      "valid_report": true,
+      "verification_calls": 600,
+      "verification_errors": 0,
+      "webhooks": 2
+    },
+    {
+      "approval_s": 16.42,
+      "attempted": true,
+      "case": "dropout",
+      "claims": 6,
+      "collection_attempts": 1,
+      "db_growth": 8192,
+      "decision_s": 98.765,
+      "detection_s": 36.758,
+      "diagnosis": "ad/GetAds unavailable",
+      "expected_outcome": true,
+      "exposure_s": 230.684,
+      "fn": 0,
+      "fp": 0,
+      "health": 43,
+      "held_calls": 600,
+      "held_errors": 67,
+      "investigation_s": 2.431,
+      "joined": true,
+      "missing_metrics": 2,
+      "observer_windows": 9,
+      "opposition": 3,
+      "other_v1": 163,
+      "positive": true,
+      "post_errors": 0,
+      "run": "20261222T184257032875Z-dropout-17",
+      "seed": 17,
+      "state": "inconclusive",
+      "tn": 0,
+      "top1": true,
+      "top2": true,
+      "tp": 1,
+      "valid": true,
+      "valid_report": true,
+      "verification_calls": 600,
+      "verification_errors": 0,
+      "webhooks": 2
+    },
+    {
+      "approval_s": 13.888,
+      "attempted": true,
+      "case": "restore",
+      "claims": 6,
+      "collection_attempts": 1,
+      "db_growth": 8192,
+      "decision_s": 103.569,
+      "detection_s": 36.823,
+      "diagnosis": "ad/GetAds unavailable",
+      "execution_to_verified_s": 103.569,
+      "expected_outcome": true,
+      "exposure_s": 241.684,
+      "fn": 0,
+      "fp": 0,
+      "health": 44,
+      "held_calls": 600,
+      "held_errors": 62,
+      "investigation_s": 1.982,
+      "joined": true,
+      "missing_metrics": 0,
+      "observer_windows": 9,
+      "opposition": 3,
+      "other_v1": 164,
+      "positive": true,
+      "post_errors": 0,
+      "recovery_s": 204.517,
+      "run": "20261222T184823473043Z-restore-41",
+      "seed": 41,
+      "state": "verified",
+      "tn": 0,
+      "top1": true,
+      "top2": true,
+      "tp": 1,
+      "valid": true,
+      "valid_report": true,
+      "verification_calls": 600,
+      "verification_errors": 0,
+      "webhooks": 2
+    },
+    {
+      "approval_s": 21.616,
+      "attempted": true,
+      "case": "dropout",
+      "claims": 6,
+      "collection_attempts": 1,
+      "db_growth": 24576,
+      "decision_s": 91.025,
+      "detection_s": 30.052,
+      "diagnosis": "ad/GetAds unavailable",
+      "expected_outcome": true,
+      "exposure_s": 233.1,
+      "fn": 0,
+      "fp": 0,
+      "health": 43,
+      "held_calls": 600,
+      "held_errors": 55,
+      "investigation_s": 2.644,
+      "joined": true,
+      "missing_metrics": 2,
+      "observer_windows": 8,
+      "opposition": 3,
+      "other_v1": 164,
+      "positive": true,
+      "post_errors": 0,
+      "run": "20261222T185355774881Z-dropout-41",
+      "seed": 41,
+      "state": "inconclusive",
+      "tn": 0,
+      "top1": true,
+      "top2": true,
+      "tp": 1,
+      "valid": true,
+      "valid_report": true,
+      "verification_calls": 600,
+      "verification_errors": 0,
+      "webhooks": 2
+    }
+  ],
+  "summary": {
+    "by_scenario": {
+      "confounder": {
+        "control": 2
+      },
+      "dropout": {
+        "inconclusive": 2
+      },
+      "healthy": {
+        "control": 2
+      },
+      "restore": {
+        "verified": 2
+      }
+    },
+    "controls": 4,
+    "detection": {
+      "control_fp": 0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "healthy_incidents_per_hour": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 4,
+      "tp": 4
+    },
+    "diagnosis": {
+      "abstained": 0,
+      "claims": 24,
+      "joined": 4,
+      "missing": 0,
+      "opposition": 12,
+      "reports": 4,
+      "top1": 4,
+      "top2": 4,
+      "wrong_ranked": 0
+    },
+    "faults": 4,
+    "harness_failures": 1,
+    "http": {
+      "confounder": {
+        "health": 24,
+        "other_v1": 0,
+        "webhooks": 0
+      },
+      "dropout": {
+        "health": 86,
+        "other_v1": 327,
+        "webhooks": 4
+      },
+      "healthy": {
+        "health": 22,
+        "other_v1": 0,
+        "webhooks": 0
+      },
+      "restore": {
+        "health": 87,
+        "other_v1": 327,
+        "webhooks": 4
+      }
+    },
+    "recovery": {
+      "attempted": 4,
+      "expected": 4,
+      "held_calls": 2400,
+      "held_errors": 256,
+      "missing_metrics": 4,
+      "per_attempt": 0.5,
+      "per_fault": 0.5,
+      "states": {
+        "blocked": 0,
+        "expired": 0,
+        "failed": 0,
+        "inconclusive": 2,
+        "no_action": 0,
+        "rejected": 0,
+        "unknown": 0,
+        "verified": 2
+      },
+      "unresolved": 2,
+      "verification_calls": 2400,
+      "verification_errors": 0
+    },
+    "timings": {
+      "approval_s": {
+        "mean": 16.169,
+        "n": 4,
+        "p50": 13.888,
+        "p95": 21.616
+      },
+      "decision_s": {
+        "mean": 98.293,
+        "n": 4,
+        "p50": 98.765,
+        "p95": 103.569
+      },
+      "detection_s": {
+        "mean": 33.894,
+        "n": 4,
+        "p50": 31.943,
+        "p95": 36.823
+      },
+      "execution_to_verified_s": {
+        "mean": 101.69,
+        "n": 2,
+        "p50": 99.811,
+        "p95": 103.569
+      },
+      "investigation_s": {
+        "mean": 2.907,
+        "n": 4,
+        "p50": 2.431,
+        "p95": 4.571
+      },
+      "recovery_s": {
+        "mean": 201.387,
+        "n": 2,
+        "p50": 198.258,
+        "p95": 204.517
+      }
+    },
+    "valid": 8
+  }
+}

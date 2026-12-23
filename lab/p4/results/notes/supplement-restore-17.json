@@ -1,0 +1,480 @@
+{
+  "run": "20261222T183438839794Z-restore-17",
+  "captured_at": "2026-12-22T18:37:41.882687+00:00",
+  "observations": [
+    {
+      "id": 14,
+      "session_id": "215d9747-8475-4f2c-a254-83b312a20958",
+      "started_at": "2026-12-22T18:34:45.538820+00:00",
+      "ended_at": "2026-12-22T18:35:15.441714+00:00",
+      "sample": {
+        "age": 1.2747139930725098,
+        "flag": false,
+        "rate": 7.640000000000001,
+        "calls": 300,
+        "ratio": 0.0,
+        "errors": 0,
+        "p95_ms": 1.91,
+        "seconds": 29.902890268000192,
+        "initial_flag": false,
+        "other_errors": 0,
+        "example_trace": "781e7387bfce5ed5f078fd72e268a0dc"
+      }
+    },
+    {
+      "id": 15,
+      "session_id": "215d9747-8475-4f2c-a254-83b312a20958",
+      "started_at": "2026-12-22T18:35:15.582225+00:00",
+      "ended_at": "2026-12-22T18:35:45.484803+00:00",
+      "sample": {
+        "age": 1.317802906036377,
+        "flag": true,
+        "rate": 10.0,
+        "calls": 300,
+        "ratio": 0.012,
+        "errors": 23,
+        "p95_ms": 1.923076923076923,
+        "seconds": 29.902579947003687,
+        "error_trace": "de3d8ceb680c7a4e69b5584124b175b6",
+        "initial_flag": false,
+        "other_errors": 0,
+        "example_trace": "5738c141fda87d25278bad63efc7ff69"
+      }
+    },
+    {
+      "id": 16,
+      "session_id": "215d9747-8475-4f2c-a254-83b312a20958",
+      "started_at": "2026-12-22T18:35:45.546571+00:00",
+      "ended_at": "2026-12-22T18:36:15.449893+00:00",
+      "sample": {
+        "age": 1.2828929424285889,
+        "flag": true,
+        "rate": 10.039598416063358,
+        "calls": 300,
+        "ratio": 0.11952191235059761,
+        "errors": 33,
+        "p95_ms": 1.9229838709677416,
+        "seconds": 29.903324869002972,
+        "error_trace": "365ad8d945725af034e99ed53612fe47",
+        "initial_flag": true,
+        "other_errors": 0,
+        "example_trace": "d1b6f47fbc6b75c64d4cbf5538ff806b"
+      }
+    },
+    {
+      "id": 17,
+      "session_id": "215d9747-8475-4f2c-a254-83b312a20958",
+      "started_at": "2026-12-22T18:36:15.548219+00:00",
+      "ended_at": "2026-12-22T18:36:45.451731+00:00",
+      "sample": {
+        "age": 1.2847309112548828,
+        "flag": true,
+        "rate": 10.00040001600064,
+        "calls": 300,
+        "ratio": 0.10799999999999998,
+        "errors": 24,
+        "p95_ms": 1.9308943089430892,
+        "seconds": 29.903597062999324,
+        "error_trace": "c3af98fe94ed0858b9f0c3248939afdb",
+        "initial_flag": true,
+        "other_errors": 0,
+        "example_trace": "81990de7032bacbde3a7f04462270244"
+      }
+    }
+  ],
+  "incident": {
+    "id": 3,
+    "environment": "p0",
+    "service": "ad",
+    "opened_at": "2026-12-22T18:35:58.222000+00:00",
+    "cleared_at": "2026-12-22T18:37:18.222000+00:00",
+    "created_at": "2026-12-22T18:36:01.214203+00:00",
+    "events": [
+      {
+        "id": 9,
+        "received_at": "2026-12-22T18:36:01.228750+00:00",
+        "payload": {
+          "endsAt": null,
+          "labels": {
+            "service": "ad",
+            "severity": "warning",
+            "alertname": "AdHighErrorRate",
+            "environment": "p0"
+          },
+          "status": "firing",
+          "startsAt": "2026-12-22T18:35:58.222000Z",
+          "fingerprint": "d809ae582835f601"
+        },
+        "status": "firing",
+        "attempts": 2,
+        "finished_at": "2026-12-22T18:36:06.279700+00:00"
+      },
+      {
+        "id": 10,
+        "received_at": "2026-12-22T18:37:26.256493+00:00",
+        "payload": {
+          "endsAt": "2026-12-22T18:37:18.222000Z",
+          "labels": {
+            "service": "ad",
+            "severity": "warning",
+            "alertname": "AdHighErrorRate",
+            "environment": "p0"
+          },
+          "status": "resolved",
+          "startsAt": "2026-12-22T18:35:58.222000Z",
+          "fingerprint": "d809ae582835f601"
+        },
+        "status": "resolved",
+        "attempts": null,
+        "finished_at": null
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": 9,
+        "source": "Jaeger",
+        "collected_at": "2026-12-22T18:36:06.287621+00:00",
+        "state": "complete",
+        "query": {
+          "url": "http://jaeger:16686/jaeger/ui/api/v3/traces/d6109e336c0fe7dfa0746f5fa3bbc897",
+          "method": "GET"
+        },
+        "snapshot": [
+          {
+            "span": "d12fc0fa5bcf976c",
+            "error": true,
+            "trace": "d6109e336c0fe7dfa0746f5fa3bbc897",
+            "status": {
+              "code": 2
+            },
+            "start_ns": "1797964560647717268",
+            "topology": {
+              "edges": [],
+              "truncated": false
+            },
+            "operation": "oteldemo.AdService/GetAds",
+            "duration_ms": 1.19482,
+            "grpc_status": "14"
+          }
+        ]
+      },
+      {
+        "event_id": 9,
+        "source": "OpenSearch",
+        "collected_at": "2026-12-22T18:36:04.116063+00:00",
+        "state": "complete",
+        "query": {
+          "url": "http://opensearch:9200/otel-logs*/_search",
+          "json": {
+            "size": 10,
+            "sort": [
+              {
+                "@timestamp": "desc"
+              }
+            ],
+            "query": {
+              "bool": {
+                "filter": [
+                  {
+                    "term": {
+                      "resource.service.name.keyword": "ad"
+                    }
+                  },
+                  {
+                    "range": {
+                      "@timestamp": {
+                        "gte": 1797964518000,
+                        "lte": 1797964561000
+                      }
+                    }
+                  },
+                  {
+                    "prefix": {
+                      "body.keyword": "GetAds Failed"
+                    }
+                  }
+                ]
+              }
+            },
+            "_source": [
+              "@timestamp",
+              "body",
+              "traceId",
+              "spanId"
+            ]
+          },
+          "method": "POST"
+        },
+        "snapshot": [
+          {
+            "span": "d12fc0fa5bcf976c",
+            "time": "2026-12-22T18:36:00.648264057Z",
+            "trace": "d6109e336c0fe7dfa0746f5fa3bbc897",
+            "message": "GetAds Failed"
+          },
+          {
+            "span": "dedc2468cb773a9b",
+            "time": "2026-12-22T18:35:59.248439828Z",
+            "trace": "9d4a2f5cf4c1c2864550a884b8cafd21",
+            "message": "GetAds Failed"
+          },
+          {
+            "span": "c67c3dfc440224c5",
+            "time": "2026-12-22T18:35:58.848122643Z",
+            "trace": "fd9903ab2dee6b8c6e0a00ac0177bb5d",
+            "message": "GetAds Failed"
+          },
+          {
+            "span": "850bb204409126b0",
+            "time": "2026-12-22T18:35:58.448515666Z",
+            "trace": "4d4ae61025453207c11801c518f14341",
+            "message": "GetAds Failed"
+          },
+          {
+            "span": "91337023fd676e1b",
+            "time": "2026-12-22T18:35:58.248168947Z",
+            "trace": "7e206bd9ca9c5980bbce843b087647ba",
+            "message": "GetAds Failed"
+          },
+          {
+            "span": "9ccc282e75476694",
+            "time": "2026-12-22T18:35:57.148107821Z",
+            "trace": "84520d11f14fd63584cc9bdb1e948f6d",
+            "message": "GetAds Failed"
+          },
+          {
+            "span": "d266729a8a4ac01a",
+            "time": "2026-12-22T18:35:56.748264306Z",
+            "trace": "25fd92332caccb4ff03d7109625baea0",
+            "message": "GetAds Failed"
+          },
+          {
+            "span": "24f5b9eaeba03cc3",
+            "time": "2026-12-22T18:35:54.148343193Z",
+            "trace": "41b8ed16d25f4d7f61ef23d97d9550b5",
+            "message": "GetAds Failed"
+          },
+          {
+            "span": "579ac33578e2be5f",
+            "time": "2026-12-22T18:35:53.148660633Z",
+            "trace": "4c192de8502853db1d2eab87fbf4dabe",
+            "message": "GetAds Failed"
+          },
+          {
+            "span": "bde5130e3a9db07e",
+            "time": "2026-12-22T18:35:52.848740337Z",
+            "trace": "5f7f08b3d91db84ebd4d0cc7ee2a7d35",
+            "message": "GetAds Failed"
+          }
+        ]
+      },
+      {
+        "event_id": 9,
+        "source": "Prometheus",
+        "collected_at": "2026-12-22T18:36:04.110512+00:00",
+        "state": "complete",
+        "query": {
+          "url": "http://prometheus:9090/api/v1/query_range",
+          "method": "GET",
+          "params": {
+            "end": 1797964561,
+            "step": 5,
+            "query": "{__name__=~\"torin:ad_(calls:rate30s|error_ratio:30s|p95_ms:30s)\"}",
+            "start": 1797964518
+          }
+        },
+        "snapshot": [
+          {
+            "name": "torin:ad_calls:rate30s",
+            "samples": [
+              [
+                1797964518,
+                "8.4"
+              ],
+              [
+                1797964523,
+                "10"
+              ],
+              [
+                1797964528,
+                "10"
+              ],
+              [
+                1797964533,
+                "10"
+              ],
+              [
+                1797964538,
+                "10"
+              ],
+              [
+                1797964543,
+                "10"
+              ],
+              [
+                1797964548,
+                "10.00040001600064"
+              ],
+              [
+                1797964553,
+                "10"
+              ],
+              [
+                1797964558,
+                "10.000000000000002"
+              ]
+            ]
+          },
+          {
+            "name": "torin:ad_error_ratio:30s",
+            "samples": [
+              [
+                1797964518,
+                "0"
+              ],
+              [
+                1797964523,
+                "0"
+              ],
+              [
+                1797964528,
+                "0"
+              ],
+              [
+                1797964533,
+                "0"
+              ],
+              [
+                1797964538,
+                "0"
+              ],
+              [
+                1797964543,
+                "0.012"
+              ],
+              [
+                1797964548,
+                "0.032"
+              ],
+              [
+                1797964553,
+                "0.06"
+              ],
+              [
+                1797964558,
+                "0.08799999999999998"
+              ]
+            ]
+          },
+          {
+            "name": "torin:ad_p95_ms:30s",
+            "samples": [
+              [
+                1797964518,
+                "1.9182692307692306"
+              ],
+              [
+                1797964523,
+                "1.9153225806451613"
+              ],
+              [
+                1797964528,
+                "1.9153225806451613"
+              ],
+              [
+                1797964533,
+                "1.923076923076923"
+              ],
+              [
+                1797964538,
+                "1.923076923076923"
+              ],
+              [
+                1797964543,
+                "1.923076923076923"
+              ],
+              [
+                1797964548,
+                "1.9308943089430892"
+              ],
+              [
+                1797964553,
+                "1.923076923076923"
+              ],
+              [
+                1797964558,
+                "1.9153225806451617"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "investigations": [
+      {
+        "id": 3,
+        "event_id": 9,
+        "created_at": "2026-12-22T18:36:06.332058+00:00",
+        "version": "ad-v1",
+        "report": {
+          "gaps": [
+            "No downstream service observed in this trace."
+          ],
+          "checks": [
+            "Inspect additional requests and verify runtime flag values independently."
+          ],
+          "outcome": "ranked",
+          "ranking": [
+            {
+              "score": 7,
+              "service": "ad",
+              "support": [
+                {
+                  "points": 3,
+                  "evidence": "9/Prometheus",
+                  "observation": "1797964558 at 10.00/s, errors 8.80%, p95 1.92 ms"
+                },
+                {
+                  "points": 1,
+                  "evidence": "9/OpenSearch",
+                  "observation": "GetAds Failed"
+                },
+                {
+                  "points": 3,
+                  "evidence": "9/Jaeger",
+                  "observation": "GetAds gRPC 14"
+                }
+              ],
+              "mechanism": "GetAds unavailable",
+              "opposition": []
+            },
+            {
+              "score": -7,
+              "service": "ad",
+              "support": [],
+              "mechanism": "Slow GetAds",
+              "opposition": [
+                {
+                  "points": -3,
+                  "evidence": "9/Prometheus",
+                  "observation": "1797964558 at 10.00/s, errors 8.80%, p95 1.92 ms"
+                },
+                {
+                  "points": -1,
+                  "evidence": "9/OpenSearch",
+                  "observation": "GetAds Failed"
+                },
+                {
+                  "points": -3,
+                  "evidence": "9/Jaeger",
+                  "observation": "GetAds 1.19 ms"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "actions": []
+  }
+}

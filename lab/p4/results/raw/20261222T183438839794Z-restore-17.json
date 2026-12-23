@@ -1,0 +1,78 @@
+{
+  "run": "20261222T183438839794Z-restore-17",
+  "case": "restore",
+  "seed": 17,
+  "session": "215d9747-8475-4f2c-a254-83b312a20958",
+  "provenance": {
+    "manifest": "a413a3714e099ace429f60999d2b9a7826c6a3a5da994ef8e36029a91a1ea505",
+    "demo": {
+      "tag": "3.2.0",
+      "commit": "a099e92e31106ccd7466378655365bcafbfd5ccf"
+    },
+    "head": "6b904badd5cd5bf8349cab9c1553e3c68e3a9861",
+    "code": {
+      "audit.py": "8dd673f91eda0b04bffb6903022ceb2a263677018d989f765aa76d2a257a2da3",
+      "common.py": "62eff6593fbb675b26a93807404b05e5176905ea27465002e06dbf4ec583c9c8",
+      "controls.py": "be1f9091964f2e7525b913820ca856633160cb6931df39078b72c9463d6f668c",
+      "dropout.py": "172f47b445db14dffbfd4ed4c6b176ec27173273d36b6a2abdd192fecf8b4e84",
+      "live.py": "73dc72ba7bc2df89ee5636f46cccbb506b3a4278371adafde23ced14ee7b06f7",
+      "profile_lab.py": "cb985892b239b87eb4d5be891003ff252f28dbe0933dc6dfed3f59a55395c849",
+      "replay.py": "3cea5d2a645dba5afded329403428b541a43c061057e9b3982fa43e6c7a0ab72"
+    },
+    "images": {
+      "/otel-collector": {
+        "image": "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f",
+        "id": "sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f"
+      },
+      "/ad": {
+        "image": "ghcr.io/open-telemetry/demo@sha256:06ea9fcbcba6f680db0f962c595f75c656f31731dad3cbb6ffa3958e5ad2fbbb",
+        "id": "sha256:06ea9fcbcba6f680db0f962c595f75c656f31731dad3cbb6ffa3958e5ad2fbbb"
+      },
+      "/opamp-server": {
+        "image": "ghcr.io/open-telemetry/demo@sha256:e0244ecd8725be56d7ff13ac4ba476f5687d337569c8ae814e4a1d9072e9fe0e",
+        "id": "sha256:e0244ecd8725be56d7ff13ac4ba476f5687d337569c8ae814e4a1d9072e9fe0e"
+      },
+      "/opensearch": {
+        "image": "ghcr.io/open-telemetry/demo@sha256:5555f98438d2cd4b4b9534b18e651194b788ffd22a4cf082e4af193498c950e6",
+        "id": "sha256:5555f98438d2cd4b4b9534b18e651194b788ffd22a4cf082e4af193498c950e6"
+      },
+      "/jaeger": {
+        "image": "quay.io/jaegertracing/jaeger@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
+        "id": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+      },
+      "/prometheus": {
+        "image": "quay.io/prometheus/prometheus@sha256:9332054523223e2ddc18d8101799d54a4a8d823b030c53216f063a6c117773cd",
+        "id": "sha256:9332054523223e2ddc18d8101799d54a4a8d823b030c53216f063a6c117773cd"
+      },
+      "/flagd": {
+        "image": "ghcr.io/open-feature/flagd@sha256:ff8a3331927805db001af431d27580a404e3dbcdcc1b94426984c46f7564d808",
+        "id": "sha256:ff8a3331927805db001af431d27580a404e3dbcdcc1b94426984c46f7564d808"
+      },
+      "/torin-p0-torin-worker-1": {
+        "image": "torin-p1:local",
+        "id": "sha256:6a48e5ceeb6124db20f033a4e079482dd008f50755cd730973025048ce74b655"
+      },
+      "/torin-p0-torin-api-1": {
+        "image": "torin-p1:local",
+        "id": "sha256:6a48e5ceeb6124db20f033a4e079482dd008f50755cd730973025048ce74b655"
+      },
+      "/torin-p0-torin-alertmanager-1": {
+        "image": "quay.io/prometheus/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba",
+        "id": "sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba"
+      },
+      "/torin-p0-torin-db-1": {
+        "image": "postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+        "id": "sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325"
+      }
+    }
+  },
+  "jitter": 10,
+  "valid": false,
+  "fixture_before": "0cb894e0df03c8827f84dd9b4c6fad2ab04f71090a051d6d01cbac9c6be84acb",
+  "fixture_test": "64cdc07cd5facd8dc623ad5a5981467c45a6cb859b4c62a758a142e68b992467",
+  "db_before": 9164467,
+  "start": 1797964526.3085604,
+  "harness_error": "HTTPError",
+  "cleanup": true,
+  "end": 1797964611.34069
+}
