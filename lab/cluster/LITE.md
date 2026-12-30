@@ -1,5 +1,7 @@
 # SREGym-Lite · Astronomy Shop routing evaluation
 
+The [Linux preparation and offline replay guide](LITE-PREP.md) covers the future disposable host and the synthetic approval, verification and reset transcript. These checks do not run a benchmark.
+
 **Live evaluation blocked at infrastructure screening.** [Screen and synthetic outcomes](lite-screen.json) were recorded on 30 December 2026 at 10:54:49 UTC. Zero live attempts, zero recovery credits. No cluster was created, no fault injected and no action registered.
 
 ## Infrastructure

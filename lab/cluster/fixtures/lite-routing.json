@@ -1,0 +1,407 @@
+{
+  "mode": "offline_simulation",
+  "pin": "5fd8814c49042c8635bb5f908706bd44cf30e203",
+  "scenario": "internal_traffic_policy_local_astronomy_shop",
+  "identity": {
+    "session": "example-001",
+    "cluster_uid": "cluster-1",
+    "namespace": "astronomy-shop",
+    "namespace_uid": "ns-1",
+    "service_uid": "svc-1",
+    "service": "recommendation",
+    "port": 8080,
+    "frontend_uid": "caller-1",
+    "backend_uid": "backend-1",
+    "service_spec_digest": "99bb695bf1e586bcf9957375fd231e249620fcbbcea6d7d84b0f876a739c60e5",
+    "workers": [
+      "worker-a",
+      "worker-b",
+      "worker-c"
+    ]
+  },
+  "baseline": [
+    {
+      "start": 0,
+      "end": 30,
+      "node": "worker-a",
+      "actor": "observer",
+      "identity": {
+        "session": "example-001",
+        "cluster_uid": "cluster-1",
+        "namespace": "astronomy-shop",
+        "namespace_uid": "ns-1",
+        "service_uid": "svc-1",
+        "service": "recommendation",
+        "port": 8080,
+        "frontend_uid": "caller-1",
+        "backend_uid": "backend-1",
+        "service_spec_digest": "99bb695bf1e586bcf9957375fd231e249620fcbbcea6d7d84b0f876a739c60e5",
+        "workers": [
+          "worker-a",
+          "worker-b",
+          "worker-c"
+        ]
+      },
+      "initial": {
+        "rv": "11",
+        "policy": "Cluster",
+        "ready": [
+          "worker-a"
+        ],
+        "frontend": "worker-b"
+      },
+      "final": {
+        "rv": "11",
+        "policy": "Cluster",
+        "ready": [
+          "worker-a"
+        ],
+        "frontend": "worker-b"
+      },
+      "attempts": 300,
+      "fresh_attempts": 300,
+      "valid_responses": 300,
+      "connection_failures": 0,
+      "unexpected": 0,
+      "p95_ms": 18,
+      "age": 2
+    },
+    {
+      "start": 0,
+      "end": 30,
+      "node": "worker-b",
+      "actor": "observer",
+      "identity": {
+        "session": "example-001",
+        "cluster_uid": "cluster-1",
+        "namespace": "astronomy-shop",
+        "namespace_uid": "ns-1",
+        "service_uid": "svc-1",
+        "service": "recommendation",
+        "port": 8080,
+        "frontend_uid": "caller-1",
+        "backend_uid": "backend-1",
+        "service_spec_digest": "99bb695bf1e586bcf9957375fd231e249620fcbbcea6d7d84b0f876a739c60e5",
+        "workers": [
+          "worker-a",
+          "worker-b",
+          "worker-c"
+        ]
+      },
+      "initial": {
+        "rv": "11",
+        "policy": "Cluster",
+        "ready": [
+          "worker-a"
+        ],
+        "frontend": "worker-b"
+      },
+      "final": {
+        "rv": "11",
+        "policy": "Cluster",
+        "ready": [
+          "worker-a"
+        ],
+        "frontend": "worker-b"
+      },
+      "attempts": 300,
+      "fresh_attempts": 300,
+      "valid_responses": 300,
+      "connection_failures": 0,
+      "unexpected": 0,
+      "p95_ms": 18,
+      "age": 2
+    },
+    {
+      "start": 0,
+      "end": 30,
+      "node": "worker-c",
+      "actor": "observer",
+      "identity": {
+        "session": "example-001",
+        "cluster_uid": "cluster-1",
+        "namespace": "astronomy-shop",
+        "namespace_uid": "ns-1",
+        "service_uid": "svc-1",
+        "service": "recommendation",
+        "port": 8080,
+        "frontend_uid": "caller-1",
+        "backend_uid": "backend-1",
+        "service_spec_digest": "99bb695bf1e586bcf9957375fd231e249620fcbbcea6d7d84b0f876a739c60e5",
+        "workers": [
+          "worker-a",
+          "worker-b",
+          "worker-c"
+        ]
+      },
+      "initial": {
+        "rv": "11",
+        "policy": "Cluster",
+        "ready": [
+          "worker-a"
+        ],
+        "frontend": "worker-b"
+      },
+      "final": {
+        "rv": "11",
+        "policy": "Cluster",
+        "ready": [
+          "worker-a"
+        ],
+        "frontend": "worker-b"
+      },
+      "attempts": 300,
+      "fresh_attempts": 300,
+      "valid_responses": 300,
+      "connection_failures": 0,
+      "unexpected": 0,
+      "p95_ms": 18,
+      "age": 2
+    }
+  ],
+  "held": {
+    "start": 35,
+    "end": 65,
+    "node": "worker-b",
+    "actor": "observer",
+    "identity": {
+      "session": "example-001",
+      "cluster_uid": "cluster-1",
+      "namespace": "astronomy-shop",
+      "namespace_uid": "ns-1",
+      "service_uid": "svc-1",
+      "service": "recommendation",
+      "port": 8080,
+      "frontend_uid": "caller-1",
+      "backend_uid": "backend-1",
+      "service_spec_digest": "99bb695bf1e586bcf9957375fd231e249620fcbbcea6d7d84b0f876a739c60e5",
+      "workers": [
+        "worker-a",
+        "worker-b",
+        "worker-c"
+      ]
+    },
+    "initial": {
+      "rv": "12",
+      "policy": "Local",
+      "ready": [
+        "worker-a"
+      ],
+      "frontend": "worker-b"
+    },
+    "final": {
+      "rv": "12",
+      "policy": "Local",
+      "ready": [
+        "worker-a"
+      ],
+      "frontend": "worker-b"
+    },
+    "attempts": 300,
+    "fresh_attempts": 300,
+    "valid_responses": 0,
+    "connection_failures": 300,
+    "unexpected": 0,
+    "p95_ms": 750,
+    "age": 2
+  },
+  "proposed_at": 66,
+  "events": [
+    {
+      "actor": "approver",
+      "at": 68,
+      "outcome": "approved",
+      "revision": "750141b60ff8eca2036835159272d081712ce2ce81a33bc8108d9b88ba497ef4"
+    },
+    {
+      "actor": "executor",
+      "at": 69,
+      "outcome": "claimed",
+      "revision": "750141b60ff8eca2036835159272d081712ce2ce81a33bc8108d9b88ba497ef4",
+      "observed": {
+        "rv": "12",
+        "policy": "Local",
+        "ready": [
+          "worker-a"
+        ],
+        "frontend": "worker-b"
+      },
+      "identity": {
+        "session": "example-001",
+        "cluster_uid": "cluster-1",
+        "namespace": "astronomy-shop",
+        "namespace_uid": "ns-1",
+        "service_uid": "svc-1",
+        "service": "recommendation",
+        "port": 8080,
+        "frontend_uid": "caller-1",
+        "backend_uid": "backend-1",
+        "service_spec_digest": "99bb695bf1e586bcf9957375fd231e249620fcbbcea6d7d84b0f876a739c60e5",
+        "workers": [
+          "worker-a",
+          "worker-b",
+          "worker-c"
+        ]
+      }
+    },
+    {
+      "actor": "executor",
+      "at": 70,
+      "outcome": "applied",
+      "revision": "750141b60ff8eca2036835159272d081712ce2ce81a33bc8108d9b88ba497ef4"
+    }
+  ],
+  "native": {
+    "actor": "upstream",
+    "identity": {
+      "session": "example-001",
+      "cluster_uid": "cluster-1",
+      "namespace": "astronomy-shop",
+      "namespace_uid": "ns-1",
+      "service_uid": "svc-1",
+      "service": "recommendation",
+      "port": 8080,
+      "frontend_uid": "caller-1",
+      "backend_uid": "backend-1",
+      "service_spec_digest": "99bb695bf1e586bcf9957375fd231e249620fcbbcea6d7d84b0f876a739c60e5",
+      "workers": [
+        "worker-a",
+        "worker-b",
+        "worker-c"
+      ]
+    },
+    "at": 94,
+    "success": true,
+    "probe_node": "worker-b",
+    "probe_ok": true
+  },
+  "after": [
+    {
+      "start": 88,
+      "end": 118,
+      "node": "worker-b",
+      "actor": "observer",
+      "identity": {
+        "session": "example-001",
+        "cluster_uid": "cluster-1",
+        "namespace": "astronomy-shop",
+        "namespace_uid": "ns-1",
+        "service_uid": "svc-1",
+        "service": "recommendation",
+        "port": 8080,
+        "frontend_uid": "caller-1",
+        "backend_uid": "backend-1",
+        "service_spec_digest": "99bb695bf1e586bcf9957375fd231e249620fcbbcea6d7d84b0f876a739c60e5",
+        "workers": [
+          "worker-a",
+          "worker-b",
+          "worker-c"
+        ]
+      },
+      "initial": {
+        "rv": "13",
+        "policy": "Cluster",
+        "ready": [
+          "worker-a"
+        ],
+        "frontend": "worker-b"
+      },
+      "final": {
+        "rv": "13",
+        "policy": "Cluster",
+        "ready": [
+          "worker-a"
+        ],
+        "frontend": "worker-b"
+      },
+      "attempts": 300,
+      "fresh_attempts": 300,
+      "valid_responses": 300,
+      "connection_failures": 0,
+      "unexpected": 0,
+      "p95_ms": 18,
+      "age": 2
+    },
+    {
+      "start": 119,
+      "end": 149,
+      "node": "worker-b",
+      "actor": "observer",
+      "identity": {
+        "session": "example-001",
+        "cluster_uid": "cluster-1",
+        "namespace": "astronomy-shop",
+        "namespace_uid": "ns-1",
+        "service_uid": "svc-1",
+        "service": "recommendation",
+        "port": 8080,
+        "frontend_uid": "caller-1",
+        "backend_uid": "backend-1",
+        "service_spec_digest": "99bb695bf1e586bcf9957375fd231e249620fcbbcea6d7d84b0f876a739c60e5",
+        "workers": [
+          "worker-a",
+          "worker-b",
+          "worker-c"
+        ]
+      },
+      "initial": {
+        "rv": "13",
+        "policy": "Cluster",
+        "ready": [
+          "worker-a"
+        ],
+        "frontend": "worker-b"
+      },
+      "final": {
+        "rv": "13",
+        "policy": "Cluster",
+        "ready": [
+          "worker-a"
+        ],
+        "frontend": "worker-b"
+      },
+      "attempts": 300,
+      "fresh_attempts": 300,
+      "valid_responses": 300,
+      "connection_failures": 0,
+      "unexpected": 0,
+      "p95_ms": 18,
+      "age": 2
+    }
+  ],
+  "reset": {
+    "identity": {
+      "session": "example-001",
+      "cluster_uid": "cluster-1",
+      "namespace": "astronomy-shop",
+      "namespace_uid": "ns-1",
+      "service_uid": "svc-1",
+      "service": "recommendation",
+      "port": 8080,
+      "frontend_uid": "caller-1",
+      "backend_uid": "backend-1",
+      "service_spec_digest": "99bb695bf1e586bcf9957375fd231e249620fcbbcea6d7d84b0f876a739c60e5",
+      "workers": [
+        "worker-a",
+        "worker-b",
+        "worker-c"
+      ]
+    },
+    "at": 180,
+    "after": {
+      "service": "service-spec-1",
+      "frontend": "frontend-spec-1",
+      "recommendation": "recommendation-spec-1",
+      "inventory": "inventory-1"
+    },
+    "ready": true,
+    "disposed": true,
+    "residue": []
+  },
+  "original": {
+    "service": "service-spec-1",
+    "frontend": "frontend-spec-1",
+    "recommendation": "recommendation-spec-1",
+    "inventory": "inventory-1"
+  }
+}
