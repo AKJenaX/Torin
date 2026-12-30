@@ -2,7 +2,7 @@
 
 The [roadmap](../../TORIN_DEVELOPMENT_ROADMAP.md) makes live cluster work conditional. [P4](../p4/REPORT.md) found zero errors in both CPU controls and verified both ordinary resets. That evidence gives no reason to increase workload limits. All four scored faults used the same Ad flag. The open coverage question is whether TORIN can distinguish an unreachable service from a healthy endpoint that only some callers can reach. Kubernetes node-local routing provides a concrete test that the single-host Compose lab cannot reproduce.
 
-This milestone covers feasibility and synthetic examples. Live acceptance is pending. The Python modules use only the standard library and hold no cluster credentials or execution role.
+The [Minikube feasibility trial](MINIKUBE.md) exercised a real 90-second PodChaos failure and natural expiry. Full adapter acceptance is pending. The offline modules use the Python standard library. The host observer uses the dedicated kubeconfig and Docker CLI for probes.
 
 ## Reproduce
 
@@ -35,7 +35,7 @@ Five screening issues cover memory, free space, Kind, Helm and uv. An existing s
 
 ## Acceptance boundary
 
-[oracle.py](oracle.py) checks normalized observations provided by the caller. It assumes the caller has already aligned the target, worker, timestamps and load. A healthy result requires a healthy baseline, an observed fault and two healthy follow-up samples. It reports cleanup independently using equality of the canonical desired spec and an explicitly empty residual resource list. Unknown probe results leave mitigation inconclusive. The six [tests](../../tests/test_cluster.py) use synthetic inputs. They supply no live execution, cluster isolation or cleanup evidence.
+[oracle.py](oracle.py) checks normalized observations provided by the caller. It assumes the caller has already aligned the target, worker, timestamps and load. A healthy result requires a healthy baseline, an observed fault and two healthy follow-up samples. It reports cleanup independently using equality of the canonical desired spec and an explicitly empty residual resource list. Unknown probe results leave mitigation inconclusive. The [tests](../../tests/test_cluster.py) cover synthetic inputs and replay of the timed control.
 
 For live acceptance preserve the existing PostgreSQL action history, exact revision approval, expiry, single claim and independent observer. Bind the cluster identity, run namespace, resource UID, resource version, allowed change and evidence to the approved plan. The isolated executor must reject drift, duplicate execution and ambient contexts. Keep the API and worker free of Kubernetes credentials. Record the native oracle result alongside two fresh, load-matched functional windows and telemetry. The observer must establish recovery independently of the executor receipt. Compare resource inventories before and after, including cluster-scoped objects, and verify namespace removal and disposal before the next trial. Keep the P3 Ad action restricted to its existing target.
 

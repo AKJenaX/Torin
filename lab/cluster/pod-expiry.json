@@ -1,0 +1,215 @@
+{
+  "profile": "torin-cm-301224",
+  "minikube": "v1.39.0",
+  "kubernetes": "v1.37.0",
+  "containerd": "2.3.4",
+  "helm": "v3.19.4",
+  "chaos_mesh": "v2.8.10",
+  "chart_sha256": "c0662f5bb277e6b77049486b500fd0ea5017637af5641738ffc108b0c6972028",
+  "controller_digest": "sha256:1aacc737658ad6155038d4d67f8f869fde6187065034020f1da908c0f3edad10",
+  "daemon_digest": "sha256:b1811ec6d08776391962fff1169c399e41cfdea26fa1782cd45645af0253ec1a",
+  "pause_digest": "sha256:a78c2d6208eff9b672de43f880093100050983047b7b0afe0217d3656e1b0d5f",
+  "limits": {
+    "memory_bytes": 3221225472,
+    "cpus": 2
+  },
+  "docker_stats": {
+    "stages": [
+      "idle",
+      "fault",
+      "after"
+    ],
+    "cpu_percent": [
+      34.55,
+      84.56,
+      35.0
+    ],
+    "memory_mib": [
+      992.3,
+      987.5,
+      996.8
+    ]
+  },
+  "windows": [
+    {
+      "start": "2026-12-30T08:18:17.595576+00:00",
+      "end": "2026-12-30T08:18:23.726995+00:00",
+      "cluster": "d89edefa-28cc-4cca-baef-a541684ab1d6",
+      "namespace": "24d662dd-db71-46f3-b16b-fc4c54c5837e",
+      "deployment": "22d43973-57da-46ba-83fd-51bc5a362694",
+      "service": "2ba6219b-60f7-4abe-b7b6-cbbdd888e97d",
+      "spec": "54313bd0431ce7154931e33296b39513657f28d63d9dd7be4594a38666283d79",
+      "pod": "web-7d98cbff-6mc85",
+      "pod_uid": "f84cd275-6267-4f32-8f57-94264305648c",
+      "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+      "ready": [
+        "f84cd275-6267-4f32-8f57-94264305648c"
+      ],
+      "calls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "experiment": null,
+      "conditions": {},
+      "state": "healthy"
+    },
+    {
+      "start": "2026-12-30T08:18:53.337603+00:00",
+      "end": "2026-12-30T08:18:59.530390+00:00",
+      "cluster": "d89edefa-28cc-4cca-baef-a541684ab1d6",
+      "namespace": "24d662dd-db71-46f3-b16b-fc4c54c5837e",
+      "deployment": "22d43973-57da-46ba-83fd-51bc5a362694",
+      "service": "2ba6219b-60f7-4abe-b7b6-cbbdd888e97d",
+      "spec": "54313bd0431ce7154931e33296b39513657f28d63d9dd7be4594a38666283d79",
+      "pod": "web-7d98cbff-6mc85",
+      "pod_uid": "f84cd275-6267-4f32-8f57-94264305648c",
+      "image": "gcr.io/google-containers/pause:latest",
+      "ready": [],
+      "calls": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "experiment": "645461b7-8998-4a34-95e0-f0ed0e5c6d53",
+      "conditions": {
+        "Selected": "True",
+        "AllInjected": "True",
+        "AllRecovered": "False",
+        "Paused": "False"
+      },
+      "state": "fault"
+    },
+    {
+      "start": "2026-12-30T08:19:21.742464+00:00",
+      "end": "2026-12-30T08:19:27.779581+00:00",
+      "cluster": "d89edefa-28cc-4cca-baef-a541684ab1d6",
+      "namespace": "24d662dd-db71-46f3-b16b-fc4c54c5837e",
+      "deployment": "22d43973-57da-46ba-83fd-51bc5a362694",
+      "service": "2ba6219b-60f7-4abe-b7b6-cbbdd888e97d",
+      "spec": "54313bd0431ce7154931e33296b39513657f28d63d9dd7be4594a38666283d79",
+      "pod": "web-7d98cbff-6mc85",
+      "pod_uid": "f84cd275-6267-4f32-8f57-94264305648c",
+      "image": "gcr.io/google-containers/pause:latest",
+      "ready": [],
+      "calls": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "experiment": "645461b7-8998-4a34-95e0-f0ed0e5c6d53",
+      "conditions": {
+        "Selected": "True",
+        "AllInjected": "True",
+        "AllRecovered": "False",
+        "Paused": "False"
+      },
+      "state": "fault"
+    },
+    {
+      "start": "2026-12-30T08:20:40.596958+00:00",
+      "end": "2026-12-30T08:20:46.866704+00:00",
+      "cluster": "d89edefa-28cc-4cca-baef-a541684ab1d6",
+      "namespace": "24d662dd-db71-46f3-b16b-fc4c54c5837e",
+      "deployment": "22d43973-57da-46ba-83fd-51bc5a362694",
+      "service": "2ba6219b-60f7-4abe-b7b6-cbbdd888e97d",
+      "spec": "54313bd0431ce7154931e33296b39513657f28d63d9dd7be4594a38666283d79",
+      "pod": "web-7d98cbff-6mc85",
+      "pod_uid": "f84cd275-6267-4f32-8f57-94264305648c",
+      "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+      "ready": [
+        "f84cd275-6267-4f32-8f57-94264305648c"
+      ],
+      "calls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "experiment": "645461b7-8998-4a34-95e0-f0ed0e5c6d53",
+      "conditions": {
+        "Selected": "True",
+        "AllInjected": "False",
+        "AllRecovered": "True",
+        "Paused": "False"
+      },
+      "state": "healthy"
+    },
+    {
+      "start": "2026-12-30T08:20:48.553739+00:00",
+      "end": "2026-12-30T08:20:54.590090+00:00",
+      "cluster": "d89edefa-28cc-4cca-baef-a541684ab1d6",
+      "namespace": "24d662dd-db71-46f3-b16b-fc4c54c5837e",
+      "deployment": "22d43973-57da-46ba-83fd-51bc5a362694",
+      "service": "2ba6219b-60f7-4abe-b7b6-cbbdd888e97d",
+      "spec": "54313bd0431ce7154931e33296b39513657f28d63d9dd7be4594a38666283d79",
+      "pod": "web-7d98cbff-6mc85",
+      "pod_uid": "f84cd275-6267-4f32-8f57-94264305648c",
+      "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+      "ready": [
+        "f84cd275-6267-4f32-8f57-94264305648c"
+      ],
+      "calls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "experiment": "645461b7-8998-4a34-95e0-f0ed0e5c6d53",
+      "conditions": {
+        "Selected": "True",
+        "AllInjected": "False",
+        "AllRecovered": "True",
+        "Paused": "False"
+      },
+      "state": "healthy"
+    }
+  ],
+  "history": {
+    "events": [
+      {
+        "operation": "Apply",
+        "timestamp": "2026-12-30T08:18:51Z",
+        "type": "Succeeded"
+      },
+      {
+        "operation": "Recover",
+        "timestamp": "2026-12-30T08:20:21Z",
+        "type": "Succeeded"
+      }
+    ],
+    "id": "torin-probe/web-7d98cbff-6mc85",
+    "injectedCount": 1,
+    "phase": "Not Injected",
+    "recoveredCount": 1,
+    "selectorKey": "."
+  },
+  "cleanup": {
+    "namespaces_before_and_after": [
+      "chaos-mesh",
+      "default",
+      "kube-node-lease",
+      "kube-public",
+      "kube-system"
+    ],
+    "crds_before": 23,
+    "crds_after": 23,
+    "remaining_podchaos": 0,
+    "profile_deleted": true,
+    "checked_at": "2026-12-30T08:22:07.0161278Z",
+    "docker_name_checks": [
+      "container",
+      "network",
+      "volume"
+    ]
+  },
+  "residuals": []
+}

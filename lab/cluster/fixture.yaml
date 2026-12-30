@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: torin-probe
+  annotations:
+    chaos-mesh.org/inject: enabled
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: torin-probe
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: torin-probe}
+  template:
+    metadata:
+      labels: {app: torin-probe}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284
+          imagePullPolicy: IfNotPresent
+          resources:
+            limits: {cpu: 200m, memory: 96Mi}
+          readinessProbe:
+            httpGet: {path: /, port: 80}
+            periodSeconds: 2
+            failureThreshold: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: torin-probe
+spec:
+  selector: {app: torin-probe}
+  ports:
+    - port: 80
+      targetPort: 80

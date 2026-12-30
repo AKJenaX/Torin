@@ -1,4 +1,5 @@
-"""Synthetic contract examples only. No Kubernetes context required."""
+"""Synthetic contract examples and offline replay of the disposable expiry trial."""
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -6,6 +7,35 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"lab/cluster"))
 from oracle import assess, pod_state, routing_state
 from readiness import blockers
+from expiry import replay
+
+
+class TimedControl(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads((Path(__file__).resolve().parents[1] / "lab/cluster/pod-expiry.json").read_bytes())
+
+    def test_no_action_credit(self):
+        self.assertEqual(replay(self.data), dict(mitigation="healthy", clean=True,
+                                               attribution="timed expiry", approved_actions=0))
+
+    def test_replacement(self):
+        self.data["windows"][-1]["pod_uid"] = "other"
+        with self.assertRaises(ValueError):
+            replay(self.data)
+
+    def test_missing_probe(self):
+        self.data["windows"][-1]["calls"].pop()
+        with self.assertRaises(ValueError):
+            replay(self.data)
+
+    def test_early_expiry(self):
+        self.data["history"]["events"][1]["timestamp"] = self.data["windows"][2]["end"]
+        with self.assertRaises(ValueError):
+            replay(self.data)
+
+    def test_incomplete_disposal(self):
+        self.data["cleanup"]["profile_deleted"] = False
+        self.assertFalse(replay(self.data)["clean"])
 
 
 class ClusterContracts(unittest.TestCase):
