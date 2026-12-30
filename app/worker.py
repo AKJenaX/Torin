@@ -7,6 +7,7 @@ from psycopg.types.json import Jsonb
 from evidence import collect
 from investigations import run
 from store import connect
+import podpolicy
 
 
 def claim():
@@ -29,6 +30,19 @@ def claim():
                 """, (job["event_id"],))
             }
         return job
+
+
+def gather(client, job):
+    session = podpolicy.session(job["environment"])
+    if not session or job["service"] != "web" or job["alert_name"] != "PodFailure":
+        return collect(client, job)
+    with connect() as db:
+        row = db.execute("""SELECT id,sample FROM observations WHERE session_id=%s
+            AND started_at=%s AND sample->>'kind'=%s""",
+            (session, job["starts_at"], podpolicy.VERSION)).fetchone()
+    if not row:
+        return [(podpolicy.SOURCE, "empty", {}, {})]
+    return [(podpolicy.SOURCE, "complete", {"observation": row["id"]}, row["sample"])]
 
 
 def save(job, results):
@@ -63,7 +77,7 @@ if __name__ == "__main__":
             try:
                 job = claim()
                 if job:
-                    save(job, collect(client, job))
+                    save(job, gather(client, job))
                 else:
                     time.sleep(1)
             except Exception:

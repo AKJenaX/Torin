@@ -81,14 +81,14 @@ def measure(client, call):
     return start, end, sample
 
 
-def verify(db, session):
+def verify(db, session, action="restore_ad_flag", evaluate=classify):
     db.execute("SELECT pg_advisory_xact_lock(78104)")
     row = db.execute("""
-        SELECT p.id, p.baseline_id,p.fault_id,r.recorded_at,clock_timestamp() AS current_time
+        SELECT p.id, p.plan, p.baseline_id,p.fault_id,r.recorded_at,clock_timestamp() AS current_time
         FROM proposals p JOIN action_events r ON r.action_id=p.id
-        WHERE p.session_id=%s AND r.stage='receipt' AND r.outcome IN ('applied','reconciled')
+        WHERE p.session_id=%s AND p.plan->>'action'=%s AND r.stage='receipt' AND r.outcome IN ('applied','reconciled')
           AND NOT EXISTS (SELECT 1 FROM action_events v WHERE v.action_id=p.id AND v.stage='verification')
-    """, (session,)).fetchone()
+    """, (session, action)).fetchone()
     if not row:
         return None
     samples = windows(db, session)
@@ -97,7 +97,11 @@ def verify(db, session):
     after = [s for s in samples if s["started_at"] >= boundary][:VERIFY["windows"]]
     if len(after) < VERIFY["windows"] and row["current_time"] < boundary + timedelta(seconds=120):
         return None
-    result, states, sustained = verdict(after, baseline, boundary)
+    result, states, sustained = verdict(after, baseline, boundary, evaluate)
+    if action == "delete_podchaos":
+        expiry = datetime.fromisoformat(row["plan"]["resource"]["experiment"]["expires"])
+        if row["current_time"] >= expiry:
+            result = "inconclusive"
     event(db, row["id"], "verification", result, "observer",
           dict(baseline=row["baseline_id"], fault=row["fault_id"],
                windows=[s["id"] for s in after], classifications=states, sustained=sustained))

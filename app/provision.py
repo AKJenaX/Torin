@@ -30,6 +30,7 @@ with connect() as db:
         GRANT INSERT, UPDATE ON evidence TO torin_worker;
         GRANT UPDATE ON jobs TO torin_worker;
         GRANT INSERT ON investigations TO torin_worker;
+        GRANT SELECT ON observations TO torin_worker;
         GRANT SELECT ON incidents, investigations, events, cycles, evidence TO torin_executor;
         GRANT SELECT ON proposals, observations, action_events TO torin_executor, torin_observer;
         GRANT INSERT ON observations TO torin_observer;

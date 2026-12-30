@@ -6,6 +6,7 @@ from datetime import timedelta
 from psycopg.types.json import Jsonb
 
 import ranking
+import podpolicy
 from verification import VERIFY, classify
 
 # Exact pinned LF and CRLF files, with only adFailure.defaultVariant switched on.
@@ -38,22 +39,31 @@ def current_run(db, incident):
         JOIN cycles c ON c.id=e.cycle_id JOIN incidents i ON i.id=c.incident_id
         WHERE i.id=%s ORDER BY r.id DESC LIMIT 1
     """, (incident,)).fetchone()
-    require(row and (row["environment"], row["service"], row["alert_name"]) ==
-            ("p0", "ad", "AdHighErrorRate") and not row["cleared_at"] and not row["ends_at"],
-            "Requires an active P0 Ad error investigation")
+    require(row and not row["cleared_at"] and not row["ends_at"], "Requires an active investigation")
+    cluster = podpolicy.session(row["environment"])
+    if cluster:
+        require((row["service"], row["alert_name"]) == ("web", "PodFailure"), "Wrong cluster alert")
+    else:
+        require((row["environment"], row["service"], row["alert_name"]) ==
+                ("p0", "ad", "AdHighErrorRate"), "Wrong Ad alert")
     active = db.execute("""SELECT count(*) n FROM cycles
         WHERE incident_id=%s AND ends_at IS NULL""", (incident,)).fetchone()
     require(active["n"] == 1, "Competing active alerts")
     ctx = row["inputs"]
-    require(row["version"] == ranking.VERSION and ctx["event_id"] == row["event_id"]
-            and (ctx["environment"], ctx["service"]) == ("p0", "ad"), "Wrong evidence scope")
+    require(row["version"] == (podpolicy.VERSION if cluster else ranking.VERSION)
+            and ctx["event_id"] == row["event_id"] and ctx["environment"] == row["environment"]
+            and ctx["service"] == row["service"], "Wrong evidence scope")
     evidence = {r["source"]: r for r in db.execute(
         "SELECT source,state,snapshot,query FROM evidence WHERE event_id=%s", (row["event_id"],))}
-    for source in ranking.SOURCES:
+    for source in ((podpolicy.SOURCE,) if cluster else ranking.SOURCES):
         saved = ctx["sources"].get(source, {})
         require(saved.get("state") == "complete" and source in evidence and
                 all(saved.get(k) == evidence[source][k] for k in ("state", "snapshot", "query")),
                 "Missing or changed evidence")
+    if cluster:
+        require(row["report"] == podpolicy.report(ctx) and row["report"]["outcome"] == "ranked",
+                "Unsupported cluster diagnosis")
+        return row
     # Integrity and deterministic compatibility alone never establish the flag state.
     try:
         report = ranking.validate(ctx, row["report"])
@@ -71,6 +81,9 @@ def windows(db, session):
 
 def measurements(db, session, run, now):
     samples = windows(db, session)
+    if run["version"] == podpolicy.VERSION:
+        require(session == podpolicy.session(run["environment"]), "Wrong cluster session")
+        return podpolicy.measurements(samples, run, now, require)
     require(len(samples) >= 2, "Need independent baseline and fault windows")
     last = samples[-1]
     # Keep cold-start and dropout windows in the record. Only a complete healthy
@@ -111,6 +124,15 @@ def get(db, action):
 
 
 def plan(run, request_id, incident, session, base, fault, before, expiry):
+    if run["version"] == podpolicy.VERSION:
+        state = run["inputs"]["sources"][podpolicy.SOURCE]["snapshot"]["final"]
+        require(before == digest(state), "Stale cluster target")
+        return dict(action=podpolicy.ACTION, target=podpolicy.TARGET, expected="injected", desired="absent",
+                    before=before, resource=state, request_id=str(request_id), actor="proposer",
+                    incident=incident, investigation=run["id"], event=run["event_id"],
+                    evidence_sha256=digest(run["inputs"]), report_sha256=digest(run["report"]),
+                    session=str(session), baseline=base, fault=fault, expires=expiry.timestamp(),
+                    impact="End only the named PodChaos injection", verify=podpolicy.VERIFY)
     require(before in REVISIONS, "Only the pinned Ad fault revision is permitted")
     return dict(action="restore_ad_flag", target="p0/ad/adFailure", expected="on", desired="off",
                 before=before, after=REVISIONS[before], request_id=str(request_id),
@@ -128,12 +150,14 @@ def propose(db, incident, body):
                 (prior["incident_id"], prior["investigation_id"], prior["session_id"],
                  prior["plan"]["before"]), "Request ID already bound")
         return get(db, prior["id"])
-    latest = db.execute("SELECT id FROM proposals ORDER BY id DESC LIMIT 1").fetchone()
+    run = current_run(db, incident)
+    action = podpolicy.ACTION if run["version"] == podpolicy.VERSION else "restore_ad_flag"
+    latest = db.execute("SELECT id FROM proposals WHERE plan->>'action'=%s ORDER BY id DESC LIMIT 1",
+                        (action,)).fetchone()
     if latest:
         require(get(db, latest["id"])["state"] not in
                 ("pending", "approved", "executing", "applied", "reconciled", "unknown"),
                 "Target already reserved or requires reconciliation")
-    run = current_run(db, incident)
     require(run["id"] == body.investigation_id, "Stale investigation")
     require(not db.execute("""SELECT 1 FROM proposals p JOIN action_events a ON p.id=a.action_id
         WHERE p.investigation_id=%s AND a.stage='claim'""", (run["id"],)).fetchone(),
@@ -141,6 +165,12 @@ def propose(db, incident, body):
     t = now(db)
     base, fault = measurements(db, body.session_id, run, t)
     expiry = t + timedelta(seconds=120)
+    if action == podpolicy.ACTION:
+        expiry = min(expiry, podpolicy.safe_deadline(fault["sample"]["final"]))
+        uid = fault["sample"]["final"]["experiment"]["uid"]
+        require(not db.execute("""SELECT 1 FROM proposals p JOIN action_events a ON a.action_id=p.id
+            WHERE a.stage='claim' AND p.plan#>>'{resource,experiment,uid}'=%s""", (uid,)).fetchone(),
+            "Experiment already claimed")
     payload = plan(run, body.request_id, incident, body.session_id, base["id"], fault["id"],
                    body.before, expiry)
     row = db.execute("""INSERT INTO proposals(incident_id,investigation_id,session_id,

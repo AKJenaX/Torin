@@ -1,0 +1,993 @@
+{
+  "incident": {
+    "id": 8,
+    "environment": "cm-43f31c1d-8754-4fdf-97f6-efdf298e195e",
+    "service": "web",
+    "opened_at": "2026-12-30T10:05:22.981075+00:00",
+    "cleared_at": "2026-12-30T10:11:25.376355+00:00",
+    "created_at": "2026-12-30T10:06:07.863967+00:00",
+    "events": [
+      {
+        "id": 19,
+        "received_at": "2026-12-30T10:06:07.890955+00:00",
+        "payload": {
+          "endsAt": null,
+          "labels": {
+            "service": "web",
+            "severity": "warning",
+            "alertname": "PodFailure",
+            "environment": "cm-43f31c1d-8754-4fdf-97f6-efdf298e195e"
+          },
+          "status": "firing",
+          "startsAt": "2026-12-30T10:05:22.981075Z",
+          "fingerprint": "43f31c1d-8754-4fdf-97f6-efdf298e195e"
+        },
+        "status": "firing",
+        "attempts": 1,
+        "finished_at": "2026-12-30T10:06:08.667429+00:00"
+      },
+      {
+        "id": 20,
+        "received_at": "2026-12-30T10:11:25.453801+00:00",
+        "payload": {
+          "endsAt": "2026-12-30T10:11:25.376355Z",
+          "labels": {
+            "service": "web",
+            "severity": "warning",
+            "alertname": "PodFailure",
+            "environment": "cm-43f31c1d-8754-4fdf-97f6-efdf298e195e"
+          },
+          "status": "resolved",
+          "startsAt": "2026-12-30T10:05:22.981075Z",
+          "fingerprint": "43f31c1d-8754-4fdf-97f6-efdf298e195e"
+        },
+        "status": "resolved",
+        "attempts": null,
+        "finished_at": null
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": 19,
+        "source": "PodProbe",
+        "collected_at": "2026-12-30T10:06:08.689633+00:00",
+        "state": "complete",
+        "query": {
+          "observation": 60
+        },
+        "snapshot": {
+          "kind": "pod-failure-v1",
+          "calls": 300,
+          "final": {
+            "pod": "web-7d98cbff-n9fd6",
+            "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+            "image": "gcr.io/google-containers/pause:latest",
+            "ready": false,
+            "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+            "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+            "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+            "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+            "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+            "experiment": {
+              "rv": "1919",
+              "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+              "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+              "expires": "2026-12-30T10:14:03+00:00",
+              "injected": true
+            }
+          },
+          "errors": 300,
+          "p95_ms": 81.89621699966665,
+          "initial": {
+            "pod": "web-7d98cbff-n9fd6",
+            "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+            "image": "gcr.io/google-containers/pause:latest",
+            "ready": false,
+            "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+            "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+            "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+            "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+            "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+            "experiment": {
+              "rv": "1919",
+              "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+              "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+              "expires": "2026-12-30T10:14:03+00:00",
+              "injected": true
+            }
+          },
+          "seconds": 29.90133339499971,
+          "other_errors": 0,
+          "connect_timeouts": 269
+        }
+      }
+    ],
+    "investigations": [
+      {
+        "id": 8,
+        "event_id": 19,
+        "created_at": "2026-12-30T10:06:08.747014+00:00",
+        "version": "pod-failure-v1",
+        "report": {
+          "gaps": [],
+          "checks": [
+            "Recheck live pod identity, experiment revision and Service reachability."
+          ],
+          "outcome": "ranked",
+          "ranking": [
+            {
+              "score": 3,
+              "service": "web",
+              "support": [
+                {
+                  "points": 1,
+                  "evidence": "19/PodProbe",
+                  "observation": "PodChaos reports injection on the sole web pod"
+                },
+                {
+                  "points": 1,
+                  "evidence": "19/PodProbe",
+                  "observation": "No ready endpoint"
+                },
+                {
+                  "points": 1,
+                  "evidence": "19/PodProbe",
+                  "observation": "300 failed connections"
+                }
+              ],
+              "mechanism": "Injected pod failure",
+              "opposition": []
+            }
+          ]
+        }
+      }
+    ],
+    "actions": [
+      {
+        "id": 6,
+        "incident_id": 8,
+        "investigation_id": 8,
+        "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+        "baseline_id": 56,
+        "fault_id": 60,
+        "created_at": "2026-12-30T10:06:09.633757+00:00",
+        "expires_at": "2026-12-30T10:08:09.605321+00:00",
+        "revision": "60ec1fea75889f7fbbe663a34be683115ca15c4c952216f04d16da6cb7af8923",
+        "plan": {
+          "actor": "proposer",
+          "event": 19,
+          "fault": 60,
+          "action": "delete_podchaos",
+          "before": "fda3434dee2ee00d2a2c7ecc504e1ae602995d00f44698886ff502bb6573c332",
+          "impact": "End only the named PodChaos injection",
+          "target": "torin-probe/approved-failure",
+          "verify": {
+            "calls": 300,
+            "version": "pod-failure-v1",
+            "windows": 2,
+            "max_p95_ms": 500,
+            "settle_seconds": 15
+          },
+          "desired": "absent",
+          "expires": 1798625289.605321,
+          "session": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+          "baseline": 56,
+          "expected": "injected",
+          "incident": 8,
+          "resource": {
+            "pod": "web-7d98cbff-n9fd6",
+            "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+            "image": "gcr.io/google-containers/pause:latest",
+            "ready": false,
+            "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+            "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+            "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+            "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+            "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+            "experiment": {
+              "rv": "1919",
+              "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+              "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+              "expires": "2026-12-30T10:14:03+00:00",
+              "injected": true
+            }
+          },
+          "request_id": "a6df734b-d0b8-50ce-960b-d90f85bb0bdf",
+          "investigation": 8,
+          "report_sha256": "3d332e18dba91a9b5534ce24d75b0e232b972b94ba33198f7b5742bb46215d55",
+          "evidence_sha256": "0b8df86e2517a963bebd0b1b09d4bada85cc6fc35a66e74af53c2c67b6cced90"
+        },
+        "request_id": "a6df734b-d0b8-50ce-960b-d90f85bb0bdf",
+        "events": {
+          "decision": {
+            "action_id": 6,
+            "stage": "decision",
+            "outcome": "approved",
+            "actor": "approver",
+            "recorded_at": "2026-12-30T10:06:23.801882+00:00",
+            "detail": {
+              "revision": "60ec1fea75889f7fbbe663a34be683115ca15c4c952216f04d16da6cb7af8923"
+            }
+          },
+          "claim": {
+            "action_id": 6,
+            "stage": "claim",
+            "outcome": "executing",
+            "actor": "executor",
+            "recorded_at": "2026-12-30T10:06:28.945040+00:00",
+            "detail": {
+              "rv": "1919",
+              "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+              "revision": "60ec1fea75889f7fbbe663a34be683115ca15c4c952216f04d16da6cb7af8923"
+            }
+          },
+          "receipt": {
+            "action_id": 6,
+            "stage": "receipt",
+            "outcome": "applied",
+            "actor": "executor",
+            "recorded_at": "2026-12-30T10:06:29.021525+00:00",
+            "detail": {
+              "rv": "1919",
+              "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+              "revision": "60ec1fea75889f7fbbe663a34be683115ca15c4c952216f04d16da6cb7af8923",
+              "http_status": 200
+            }
+          },
+          "verification": {
+            "action_id": 6,
+            "stage": "verification",
+            "outcome": "inconclusive",
+            "actor": "observer",
+            "recorded_at": "2026-12-30T10:07:53.612053+00:00",
+            "detail": {
+              "fault": 60,
+              "windows": [
+                63,
+                64
+              ],
+              "baseline": 56,
+              "sustained": true,
+              "classifications": [
+                "inconclusive",
+                "inconclusive"
+              ]
+            }
+          }
+        },
+        "state": "inconclusive"
+      }
+    ]
+  },
+  "investigation": {
+    "id": 8,
+    "event_id": 19,
+    "created_at": "2026-12-30T10:06:08.747014+00:00",
+    "version": "pod-failure-v1",
+    "inputs": {
+      "start": 1798625122.981075,
+      "service": "web",
+      "sources": {
+        "PodProbe": {
+          "query": {
+            "observation": 60
+          },
+          "state": "complete",
+          "snapshot": {
+            "kind": "pod-failure-v1",
+            "calls": 300,
+            "final": {
+              "pod": "web-7d98cbff-n9fd6",
+              "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+              "image": "gcr.io/google-containers/pause:latest",
+              "ready": false,
+              "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+              "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+              "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+              "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+              "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+              "experiment": {
+                "rv": "1919",
+                "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+                "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+                "expires": "2026-12-30T10:14:03+00:00",
+                "injected": true
+              }
+            },
+            "errors": 300,
+            "p95_ms": 81.89621699966665,
+            "initial": {
+              "pod": "web-7d98cbff-n9fd6",
+              "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+              "image": "gcr.io/google-containers/pause:latest",
+              "ready": false,
+              "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+              "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+              "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+              "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+              "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+              "experiment": {
+                "rv": "1919",
+                "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+                "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+                "expires": "2026-12-30T10:14:03+00:00",
+                "injected": true
+              }
+            },
+            "seconds": 29.90133339499971,
+            "other_errors": 0,
+            "connect_timeouts": 269
+          },
+          "collected_at": "2026-12-30 10:06:08.689633+00"
+        }
+      },
+      "event_id": 19,
+      "alert_name": "PodFailure",
+      "environment": "cm-43f31c1d-8754-4fdf-97f6-efdf298e195e"
+    },
+    "report": {
+      "gaps": [],
+      "checks": [
+        "Recheck live pod identity, experiment revision and Service reachability."
+      ],
+      "outcome": "ranked",
+      "ranking": [
+        {
+          "score": 3,
+          "service": "web",
+          "support": [
+            {
+              "points": 1,
+              "evidence": "19/PodProbe",
+              "observation": "PodChaos reports injection on the sole web pod"
+            },
+            {
+              "points": 1,
+              "evidence": "19/PodProbe",
+              "observation": "No ready endpoint"
+            },
+            {
+              "points": 1,
+              "evidence": "19/PodProbe",
+              "observation": "300 failed connections"
+            }
+          ],
+          "mechanism": "Injected pod failure",
+          "opposition": []
+        }
+      ]
+    }
+  },
+  "observations": [
+    {
+      "id": 55,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:02:38.158250+00:00",
+      "ended_at": "2026-12-30T10:03:08.145282+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "errors": 0,
+        "p95_ms": 89.30802499980928,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "seconds": 29.902651637999952,
+        "other_errors": 2,
+        "connect_timeouts": 0
+      }
+    },
+    {
+      "id": 56,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:03:08.341265+00:00",
+      "ended_at": "2026-12-30T10:03:38.311437+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "errors": 0,
+        "p95_ms": 3.1736259998069727,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "seconds": 29.902689560999534,
+        "other_errors": 0,
+        "connect_timeouts": 0
+      }
+    },
+    {
+      "id": 57,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:03:38.424693+00:00",
+      "ended_at": "2026-12-30T10:04:08.393052+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "gcr.io/google-containers/pause:latest",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": {
+            "rv": "1919",
+            "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+            "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+            "expires": "2026-12-30T10:14:03+00:00",
+            "injected": true
+          }
+        },
+        "errors": 22,
+        "p95_ms": 77.83289800045168,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "seconds": 29.90147572600017,
+        "other_errors": 0,
+        "connect_timeouts": 0
+      }
+    },
+    {
+      "id": 58,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:04:08.530325+00:00",
+      "ended_at": "2026-12-30T10:04:42.615524+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 248,
+        "final": null,
+        "errors": 248,
+        "p95_ms": 351.9064919992161,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "gcr.io/google-containers/pause:latest",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": {
+            "rv": "1919",
+            "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+            "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+            "expires": "2026-12-30T10:14:03+00:00",
+            "injected": true
+          }
+        },
+        "seconds": 31.006893413999933,
+        "other_errors": 0,
+        "connect_timeouts": 201
+      }
+    },
+    {
+      "id": 59,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:04:52.834387+00:00",
+      "ended_at": "2026-12-30T10:05:22.872599+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "gcr.io/google-containers/pause:latest",
+          "ready": false,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": {
+            "rv": "1919",
+            "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+            "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+            "expires": "2026-12-30T10:14:03+00:00",
+            "injected": true
+          }
+        },
+        "errors": 300,
+        "p95_ms": 82.20656399953441,
+        "initial": null,
+        "seconds": 29.981565752999813,
+        "other_errors": 0,
+        "connect_timeouts": 265
+      }
+    },
+    {
+      "id": 60,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:05:22.981075+00:00",
+      "ended_at": "2026-12-30T10:05:52.935486+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "gcr.io/google-containers/pause:latest",
+          "ready": false,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": {
+            "rv": "1919",
+            "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+            "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+            "expires": "2026-12-30T10:14:03+00:00",
+            "injected": true
+          }
+        },
+        "errors": 300,
+        "p95_ms": 81.89621699966665,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "gcr.io/google-containers/pause:latest",
+          "ready": false,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": {
+            "rv": "1919",
+            "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+            "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+            "expires": "2026-12-30T10:14:03+00:00",
+            "injected": true
+          }
+        },
+        "seconds": 29.90133339499971,
+        "other_errors": 0,
+        "connect_timeouts": 269
+      }
+    },
+    {
+      "id": 61,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:05:53.032549+00:00",
+      "ended_at": "2026-12-30T10:06:23.067610+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "gcr.io/google-containers/pause:latest",
+          "ready": false,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": {
+            "rv": "1919",
+            "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+            "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+            "expires": "2026-12-30T10:14:03+00:00",
+            "injected": true
+          }
+        },
+        "errors": 300,
+        "p95_ms": 81.83595199989213,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "gcr.io/google-containers/pause:latest",
+          "ready": false,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": {
+            "rv": "1919",
+            "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+            "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+            "expires": "2026-12-30T10:14:03+00:00",
+            "injected": true
+          }
+        },
+        "seconds": 29.981386180999834,
+        "other_errors": 0,
+        "connect_timeouts": 270
+      }
+    },
+    {
+      "id": 62,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:06:23.169003+00:00",
+      "ended_at": "2026-12-30T10:06:53.204723+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": null,
+        "errors": 300,
+        "p95_ms": 81.90476799973112,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "gcr.io/google-containers/pause:latest",
+          "ready": false,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": {
+            "rv": "1919",
+            "uid": "013192cd-ee6f-405a-8a6a-5e63bc010a89",
+            "spec": "08a2df2f494b7294d3396ffac443ea8dc778aaab286f58bcb91c9431ff24f1e6",
+            "expires": "2026-12-30T10:14:03+00:00",
+            "injected": true
+          }
+        },
+        "seconds": 29.981384343000173,
+        "other_errors": 0,
+        "connect_timeouts": 270
+      }
+    },
+    {
+      "id": 63,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:06:53.334351+00:00",
+      "ended_at": "2026-12-30T10:07:23.379540+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": null,
+        "errors": 300,
+        "p95_ms": 82.02050999989297,
+        "initial": null,
+        "seconds": 29.98135603999981,
+        "other_errors": 0,
+        "connect_timeouts": 270
+      }
+    },
+    {
+      "id": 64,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:07:23.518935+00:00",
+      "ended_at": "2026-12-30T10:07:53.553419+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": null,
+        "errors": 300,
+        "p95_ms": 81.901874000323,
+        "initial": null,
+        "seconds": 29.98185069400006,
+        "other_errors": 0,
+        "connect_timeouts": 270
+      }
+    },
+    {
+      "id": 65,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:08:34.923613+00:00",
+      "ended_at": "2026-12-30T10:09:04.890599+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "errors": 0,
+        "p95_ms": 3.1610119995093555,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "seconds": 29.902669287999743,
+        "other_errors": 2,
+        "connect_timeouts": 0
+      }
+    },
+    {
+      "id": 66,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:09:04.999017+00:00",
+      "ended_at": "2026-12-30T10:09:34.963122+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "errors": 0,
+        "p95_ms": 3.2342810000045574,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "seconds": 29.90282511299938,
+        "other_errors": 0,
+        "connect_timeouts": 0
+      }
+    },
+    {
+      "id": 67,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:09:49.610060+00:00",
+      "ended_at": "2026-12-30T10:10:19.576543+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "errors": 0,
+        "p95_ms": 3.051565000532719,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "seconds": 29.902475054000206,
+        "other_errors": 0,
+        "connect_timeouts": 0
+      }
+    },
+    {
+      "id": 68,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:10:19.727002+00:00",
+      "ended_at": "2026-12-30T10:10:49.677289+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "errors": 0,
+        "p95_ms": 3.1683859997428954,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "seconds": 29.902906407000046,
+        "other_errors": 0,
+        "connect_timeouts": 0
+      }
+    },
+    {
+      "id": 69,
+      "session_id": "43f31c1d-8754-4fdf-97f6-efdf298e195e",
+      "started_at": "2026-12-30T10:10:49.792124+00:00",
+      "ended_at": "2026-12-30T10:11:19.739959+00:00",
+      "sample": {
+        "kind": "pod-failure-v1",
+        "calls": 300,
+        "final": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "errors": 0,
+        "p95_ms": 2.943239000160247,
+        "initial": {
+          "pod": "web-7d98cbff-n9fd6",
+          "spec": "9f75f6ffdc4fd667881422d9092d8aeaa1ab10e60e96f67ee8ee0b50490ccfa4",
+          "image": "docker.io/library/nginx@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284",
+          "ready": true,
+          "cluster": "fc871a3d-2174-40e3-bb5c-4115d49601f6",
+          "pod_uid": "0a7dd7d8-8d6a-4cbd-b2be-0efca1841097",
+          "service": "c11ef7da-8ea9-40ea-8e7e-0c683028265d",
+          "namespace": "164cc3b4-4ea7-47b9-b535-2a835492e637",
+          "deployment": "886f0283-e55a-4e8c-91db-8abaa8ae7edc",
+          "experiment": null
+        },
+        "seconds": 29.902326656000696,
+        "other_errors": 0,
+        "connect_timeouts": 0
+      }
+    }
+  ],
+  "native": [
+    {
+      "lastTimestamp": "2026-12-30T10:04:03Z",
+      "reason": "FinalizerInited",
+      "message": "Finalizer has been inited",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    },
+    {
+      "lastTimestamp": "2026-12-30T10:04:03Z",
+      "reason": "Updated",
+      "message": "Successfully update finalizer of resource",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    },
+    {
+      "lastTimestamp": "2026-12-30T10:04:03Z",
+      "reason": "Started",
+      "message": "Experiment has started",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    },
+    {
+      "lastTimestamp": "2026-12-30T10:04:03Z",
+      "reason": "Updated",
+      "message": "Successfully update desiredPhase of resource",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    },
+    {
+      "lastTimestamp": "2026-12-30T10:04:03Z",
+      "reason": "Applied",
+      "message": "Successfully apply chaos for torin-probe/web-7d98cbff-n9fd6",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    },
+    {
+      "lastTimestamp": "2026-12-30T10:04:05Z",
+      "reason": "Updated",
+      "message": "Successfully update records of resource",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    },
+    {
+      "lastTimestamp": "2026-12-30T10:08:00Z",
+      "reason": "Deleted",
+      "message": "Experiment has been deleted",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    },
+    {
+      "lastTimestamp": "2026-12-30T10:08:00Z",
+      "reason": "Updated",
+      "message": "Successfully update desiredPhase of resource",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    },
+    {
+      "lastTimestamp": "2026-12-30T10:08:00Z",
+      "reason": "Recovered",
+      "message": "Successfully recover chaos for torin-probe/web-7d98cbff-n9fd6",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    },
+    {
+      "lastTimestamp": "2026-12-30T10:08:00Z",
+      "reason": "Updated",
+      "message": "Successfully update records of resource",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    },
+    {
+      "lastTimestamp": "2026-12-30T10:08:00Z",
+      "reason": "FinalizerInited",
+      "message": "Finalizer has been removed",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    },
+    {
+      "lastTimestamp": "2026-12-30T10:08:00Z",
+      "reason": "Updated",
+      "message": "Successfully update finalizer of resource",
+      "experiment": "013192cd-ee6f-405a-8a6a-5e63bc010a89"
+    }
+  ]
+}

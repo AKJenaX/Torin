@@ -1,6 +1,6 @@
 # TORIN
 
-TORIN is a local reliability lab for investigating service failures and testing narrowly scoped, approval-gated recovery. It runs against the real Ad gRPC service from OpenTelemetry Demo 3.2.0. Its one registered action restores the lab’s private Ad fault flag.
+TORIN is a local reliability lab for investigating service failures and testing narrowly scoped, approval-gated recovery. The OpenTelemetry Demo 3.2.0 experiment restores the private Ad fault flag. A [disposable Minikube experiment](lab/cluster/RECOVERY.md) ends one approved Chaos Mesh injection.
 
 **[Read the P4 evaluation](lab/p4/REPORT.md)** · [Run the live demo](lab/P4.md#run-the-live-demonstration) · [Inspect the trial data](lab/p4/results/trials.csv) · [Review third-party inventory](THIRD_PARTY_NOTICES.md)
 

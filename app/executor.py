@@ -46,6 +46,7 @@ def execute(action, revision, path=TARGET, good=GOOD):
         db.execute("SELECT pg_advisory_lock(%s)", (LOCK,))
         p = get(db, action)
         require(p and p["revision"] == revision, "Unknown or stale revision")
+        require(p["plan"]["action"] == "restore_ad_flag", "Wrong executor")
         decision = p["events"].get("decision")
         require(decision and decision["outcome"] == "approved" and decision["actor"] == "approver"
                 and decision["detail"]["revision"] == revision, "Approval required")

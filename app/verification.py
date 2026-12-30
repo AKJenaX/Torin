@@ -28,8 +28,8 @@ def classify(s, baseline=None):
         return "inconclusive"
 
 
-def verdict(after, baseline, boundary):
-    states = [classify(s["sample"], baseline["sample"]) for s in after]
+def verdict(after, baseline, boundary, evaluate=classify):
+    states = [evaluate(s["sample"], baseline["sample"]) for s in after]
     sustained = (len(after) == VERIFY["windows"] and
                  after[0]["started_at"] <= boundary + timedelta(seconds=35) and
                  timedelta(0) <= after[1]["started_at"]-after[0]["ended_at"] <= timedelta(seconds=4))

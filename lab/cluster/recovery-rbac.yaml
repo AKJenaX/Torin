@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: torin-observer, namespace: torin-probe}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: torin-executor, namespace: torin-probe}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: torin-lab-identity}
+rules:
+  - apiGroups: [""]
+    resources: [namespaces]
+    resourceNames: [kube-system, torin-probe]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: torin-lab-identity}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: torin-lab-identity}
+subjects:
+  - {kind: ServiceAccount, namespace: torin-probe, name: torin-observer}
+  - {kind: ServiceAccount, namespace: torin-probe, name: torin-executor}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: inspect, namespace: torin-probe}
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [list]
+  - apiGroups: [""]
+    resources: [services]
+    resourceNames: [web]
+    verbs: [get]
+  - apiGroups: [apps]
+    resources: [deployments]
+    resourceNames: [web]
+    verbs: [get]
+  - apiGroups: [discovery.k8s.io]
+    resources: [endpointslices]
+    verbs: [list]
+  - apiGroups: [chaos-mesh.org]
+    resources: [podchaos]
+    resourceNames: [approved-failure]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: inspect, namespace: torin-probe}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: inspect}
+subjects:
+  - {kind: ServiceAccount, namespace: torin-probe, name: torin-observer}
+  - {kind: ServiceAccount, namespace: torin-probe, name: torin-executor}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: end-injection, namespace: torin-probe}
+rules:
+  - apiGroups: [chaos-mesh.org]
+    resources: [podchaos]
+    resourceNames: [approved-failure]
+    verbs: [delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: end-injection, namespace: torin-probe}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: end-injection}
+subjects:
+  - {kind: ServiceAccount, namespace: torin-probe, name: torin-executor}
