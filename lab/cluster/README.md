@@ -1,5 +1,7 @@
 # Cluster adapters · feasibility and offline checks
 
+The [SREGym-Lite evaluation](LITE.md) records the latest infrastructure screen and nine offline cases against the pinned routing oracle. Live benchmark results are pending.
+
 The [roadmap](../../TORIN_DEVELOPMENT_ROADMAP.md) makes live cluster work conditional. [P4](../p4/REPORT.md) found zero errors in both CPU controls and verified both ordinary resets. That evidence gives no reason to increase workload limits. All four scored faults used the same Ad flag. The open coverage question is whether TORIN can distinguish an unreachable service from a healthy endpoint that only some callers can reach. Kubernetes node-local routing provides a concrete test that the single-host Compose lab cannot reproduce.
 
 The [Minikube feasibility trial](MINIKUBE.md) exercised a real 90-second PodChaos failure and natural expiry. The [approval-gated runbook](RECOVERY.md) uses a separate, longer injection and scoped service accounts. The offline modules use the Python standard library. The original feasibility observer uses the dedicated kubeconfig and Docker CLI for probes.

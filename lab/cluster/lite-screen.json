@@ -1,0 +1,190 @@
+{
+  "run_id": "04ab1cc8-acb4-4dc1-87ca-6bc96a337a3e",
+  "timestamp_utc": "2026-12-30T10:54:49.035957+00:00",
+  "mode": "offline_simulation",
+  "pin": "5fd8814c49042c8635bb5f908706bd44cf30e203",
+  "scenario": "internal_traffic_policy_local_astronomy_shop",
+  "oracle_sha256": "0c4e248e04beee8e287f791a2c6c9fc539398ef8be6035a6ca1e2867d9cf5419",
+  "host": {
+    "engine": "linux",
+    "cpus": 16,
+    "memory_bytes": 7975661568,
+    "workspace_free_bytes": 26111455232,
+    "python": [
+      3,
+      14,
+      2
+    ],
+    "tools": {
+      "kubectl": "1.36.1",
+      "uv": "0.9.28"
+    }
+  },
+  "blockers": [
+    "Docker memory below the Lite host reference",
+    "Less than 100 GB free on the workspace drive",
+    "kind unavailable or version unconfirmed",
+    "helm unavailable or version unconfirmed",
+    "uv below 0.11.8"
+  ],
+  "live_attempts": 0,
+  "verified_recoveries": 0,
+  "cases": {
+    "baseline": {
+      "policy": "Cluster",
+      "ready_nodes": [
+        "backend"
+      ],
+      "simulated_tcp": true,
+      "simulated_app_health": true,
+      "probe_node": "caller",
+      "reachable": true,
+      "upstream_branch": {
+        "success": true,
+        "probe_nodes": [
+          "caller"
+        ]
+      },
+      "independent_route": "healthy",
+      "policy_restored": true
+    },
+    "held": {
+      "policy": "Local",
+      "ready_nodes": [
+        "backend"
+      ],
+      "simulated_tcp": false,
+      "simulated_app_health": true,
+      "probe_node": "caller",
+      "reachable": false,
+      "upstream_branch": {
+        "success": false,
+        "probe_nodes": []
+      },
+      "independent_route": "fault",
+      "policy_restored": false
+    },
+    "same_node_only": {
+      "policy": "Local",
+      "ready_nodes": [
+        "backend"
+      ],
+      "simulated_tcp": false,
+      "simulated_app_health": true,
+      "probe_node": "backend",
+      "reachable": true,
+      "upstream_branch": {
+        "success": false,
+        "probe_nodes": []
+      },
+      "independent_route": "inconclusive",
+      "policy_restored": false
+    },
+    "restored": {
+      "policy": "Cluster",
+      "ready_nodes": [
+        "backend"
+      ],
+      "simulated_tcp": true,
+      "simulated_app_health": true,
+      "probe_node": "caller",
+      "reachable": true,
+      "upstream_branch": {
+        "success": true,
+        "probe_nodes": [
+          "caller"
+        ]
+      },
+      "independent_route": "healthy",
+      "policy_restored": true
+    },
+    "full_local_coverage": {
+      "policy": "Local",
+      "ready_nodes": [
+        "backend",
+        "caller",
+        "third"
+      ],
+      "simulated_tcp": true,
+      "simulated_app_health": true,
+      "probe_node": "caller",
+      "reachable": true,
+      "upstream_branch": {
+        "success": true,
+        "probe_nodes": [
+          "caller"
+        ]
+      },
+      "independent_route": "healthy",
+      "policy_restored": false
+    },
+    "probe_failure": {
+      "policy": "Cluster",
+      "ready_nodes": [
+        "backend"
+      ],
+      "simulated_tcp": false,
+      "simulated_app_health": true,
+      "probe_node": "caller",
+      "reachable": false,
+      "upstream_branch": {
+        "success": false,
+        "probe_nodes": [
+          "caller"
+        ]
+      },
+      "independent_route": "failed",
+      "policy_restored": true
+    },
+    "app_unhealthy": {
+      "policy": "Cluster",
+      "ready_nodes": [
+        "backend"
+      ],
+      "simulated_tcp": true,
+      "simulated_app_health": false,
+      "probe_node": "caller",
+      "reachable": true,
+      "upstream_branch": {
+        "success": false,
+        "probe_nodes": []
+      },
+      "independent_route": "healthy",
+      "policy_restored": true
+    },
+    "missing_observation": {
+      "policy": "Cluster",
+      "ready_nodes": [
+        "backend"
+      ],
+      "simulated_tcp": true,
+      "simulated_app_health": true,
+      "probe_node": "caller",
+      "reachable": null,
+      "upstream_branch": {
+        "success": true,
+        "probe_nodes": [
+          "caller"
+        ]
+      },
+      "independent_route": "inconclusive",
+      "policy_restored": true
+    },
+    "no_ready_endpoints": {
+      "policy": "Cluster",
+      "ready_nodes": [],
+      "simulated_tcp": true,
+      "simulated_app_health": true,
+      "probe_node": "caller",
+      "reachable": true,
+      "upstream_branch": {
+        "success": true,
+        "probe_nodes": [
+          "caller"
+        ]
+      },
+      "independent_route": "inconclusive",
+      "policy_restored": true
+    }
+  }
+}
